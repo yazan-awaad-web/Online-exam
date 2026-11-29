@@ -1,60 +1,44 @@
 (()=>{
 "use strict";
-const setup=document.getElementById("setupView");
-if(!setup||document.getElementById("lessonLab"))return;
 const title=document.title;
-const kind=title.includes("الحركة الدورانية")?"rotation":title.includes("التصادمات")?"collision":title.includes("الزخم الخطي")?"momentum":null;
-if(!kind)return;
-const style=document.createElement("style");
-style.textContent=`
-#lessonLab{margin:0 0 16px;padding:15px 17px;border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-card);color:var(--text-primary);--lab-accent:#0891b2}
-#lessonLab[data-kind=collision]{--lab-accent:#d97706}
-#lessonLab[data-kind=rotation]{--lab-accent:#8b5cf6}
-#lessonLab summary{cursor:pointer;font-weight:800;line-height:1.8;list-style-position:inside}
-#lessonLab summary::marker{color:var(--lab-accent)}
-#lessonLab .lab-sub{font-size:.82rem;color:var(--text-secondary);margin:6px 0 12px}
-#lessonLab .lab-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-#lessonLab label{display:block;font-size:.88rem;font-weight:700}
-#lessonLab input[type=range]{display:block;width:100%;margin:8px 0;accent-color:var(--lab-accent);touch-action:pan-y;direction:ltr}
-#lessonLab select{display:block;width:100%;margin-top:8px;padding:8px;border:1px solid var(--border-subtle);border-radius:8px;color:var(--text-primary);background:var(--bg-card-hover);font:inherit}
-#lessonLab svg{width:100%;height:auto;display:block;margin:9px 0;color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-card-hover)}
-#lessonLab .lab-stats{display:flex;flex-wrap:wrap;gap:8px}
-#lessonLab .lab-stat{flex:1 1 110px;padding:9px;border:1px solid var(--border-subtle);border-radius:9px;text-align:center;font-size:.78rem;color:var(--text-secondary)}
-#lessonLab output{display:block;color:var(--text-primary);font-size:1.05rem;font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-#lessonLab .lab-spin{transform-origin:160px 78px;animation:lesson-lab-spin var(--lab-period,2s) linear infinite}
-#lessonLab:not([open]) .lab-spin{animation-play-state:paused}
-@keyframes lesson-lab-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#lessonLab .lab-spin{animation:none}}
+const themes=[
+["momentum","الزخم الخطي والدفع","01","12 18 1","8 15 1"],
+["collision","التصادمات","02","9 13 1","4 10 1"],
+["rotation","الحركة الدورانية","03","10 11 1","6 7 1"]
+];
+const theme=themes.find(x=>title.includes(x[1]));if(!theme)return;
+document.documentElement.dataset.lesson=theme[0];
+const style=document.createElement("style");style.id="lessonVisualIdentity";style.textContent=`
+html[data-lesson=momentum]{--lesson-a:#047d88;--lesson-b:#1764ac;--lesson-rgb:8,145,178;--lesson-ink:#67e8f9;--lesson-dark:#071a27;--lesson-panel:#0d2635;--lesson-input:#091e2c;--lesson-light:#edf7fa;--lesson-light-card:#f6fcfd;--lesson-light-ink:#086476}
+html[data-lesson=collision]{--lesson-a:#b45309;--lesson-b:#be533c;--lesson-rgb:217,119,6;--lesson-ink:#fcd38a;--lesson-dark:#21150f;--lesson-panel:#302019;--lesson-input:#261a15;--lesson-light:#fff6ea;--lesson-light-card:#fffcf6;--lesson-light-ink:#92400e}
+html[data-lesson=rotation]{--lesson-a:#6d42bc;--lesson-b:#3255aa;--lesson-rgb:139,92,246;--lesson-ink:#d8b4fe;--lesson-dark:#131025;--lesson-panel:#211b38;--lesson-input:#18142b;--lesson-light:#f5f1ff;--lesson-light-card:#fcfaff;--lesson-light-ink:#6741a5}
+html[data-lesson]{--grad-brand:linear-gradient(115deg,var(--lesson-a),var(--lesson-b));--shadow-glow:0 0 20px rgba(var(--lesson-rgb),.24);--lesson-tone:var(--lesson-ink);--border-strong:rgba(var(--lesson-rgb),.44)}
+html[data-lesson][data-theme=dark]{--bg-primary:var(--lesson-dark);--bg-secondary:var(--lesson-input);--bg-card:var(--lesson-panel);--bg-card-hover:color-mix(in srgb,var(--lesson-panel) 86%,white);--bg-input:var(--lesson-input)}
+html[data-lesson][data-theme=light]{--bg-primary:var(--lesson-light);--bg-card:var(--lesson-light-card);--bg-input:white;--bg-card-hover:var(--lesson-light);--lesson-tone:var(--lesson-light-ink)}
+html[data-lesson] body{background-image:radial-gradient(ellipse 70% 40% at 92% 0%,rgba(var(--lesson-rgb),.15),transparent 75%),radial-gradient(ellipse 55% 45% at 5% 12%,rgba(var(--lesson-rgb),.07),transparent 70%)}
+html[data-lesson] .hero-card{isolation:isolate;border-top:3px solid var(--lesson-a);background:linear-gradient(140deg,rgba(var(--lesson-rgb),.09),transparent 68%),var(--bg-card)}
+html[data-lesson] .hero-card > :not(.lesson-motif){position:relative;z-index:1}
+html[data-lesson] .lesson-motif{position:absolute;z-index:0;left:-8px;top:6px;width:min(44%,230px);height:auto;color:var(--lesson-tone);opacity:.13;pointer-events:none}
+html[data-lesson] .hero-h1{color:var(--lesson-tone);-webkit-text-fill-color:currentColor}
+html[data-lesson] .lesson-identity{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--lesson-tone);font-weight:800;font-size:.78rem;letter-spacing:0}
+html[data-lesson] .lesson-identity bdi{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;border:1px solid rgba(var(--lesson-rgb),.43);background:rgba(var(--lesson-rgb),.12);font-weight:900}
+html[data-lesson] .top-header{border-top:2px solid var(--lesson-a)}
+html[data-lesson] .config-card,html[data-lesson] .question-card,html[data-lesson] .results-card{border-inline-start:3px solid rgba(var(--lesson-rgb),.70)}
+html[data-lesson] .stat-box{border-color:rgba(var(--lesson-rgb),.24)}
+html[data-lesson] .section-heading{color:var(--lesson-tone)}
+html[data-lesson] .nav-q-btn.current:not(.answered):not(.flagged){outline:2px solid var(--lesson-a);outline-offset:1px}
+html[data-lesson] .lesson-exam-strip{display:flex;gap:8px;align-items:center;color:var(--lesson-tone);font-size:.75rem;font-weight:800;margin-bottom:9px}
+html[data-lesson] .lesson-exam-strip::before{content:"";height:6px;width:6px;background:var(--lesson-a);border-radius:50%;flex:none}
+@media(max-width:480px){html[data-lesson] .lesson-motif{width:43%;top:12px}html[data-lesson] .lesson-identity{margin-bottom:8px}}
 `;
 document.head.append(style);
-const el=document.createElement("details");el.id="lessonLab";el.dataset.kind=kind;
-const svg=(inner)=>'<svg viewBox="0 0 320 160" role="img" aria-label="رسم توضيحي للتجربة" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>';
-const stats=(items)=>'<div class="lab-stats">'+items.map(([id,label])=>'<div class="lab-stat">'+label+'<output id="'+id+'"></output></div>').join("")+'</div>';
-const range=(id,label,min,max,step,val)=>'<label for="'+id+'">'+label+' <bdi id="'+id+'Val" dir="ltr"></bdi><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></label>';
-const desc='<p class="lab-sub">تجربة اختيارية للتدريب قبل بدء الامتحان، لا تدخل في العلامة ولا تظهر أثناء الحل.</p>';
-if(kind==="rotation"){
-el.innerHTML='<summary>⚙️ مختبر الدوران | جرّب حفظ الزخم الزاوي</summary>'+desc+svg('<circle cx="160" cy="78" r="65" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6" stroke-width="2"/><circle cx="160" cy="78" r="3" fill="currentColor"/><g class="lab-spin" id="labRotor"><line x1="100" y1="78" x2="220" y2="78" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5 4"/><circle id="labMass1" cx="110" cy="78" r="8" fill="#a78bfa" stroke="currentColor"/><circle id="labMass2" cx="210" cy="78" r="8" fill="#a78bfa" stroke="currentColor"/></g><text x="160" y="153" text-anchor="middle" font-size="11" fill="currentColor">L = 4 kg·m²/s</text>')+'<div class="lab-controls">'+range("labRadius","بعد الكتلتين عن المحور (m)",.2,1,.05,.8)+'</div>'+stats([["labInertia","القصور الدوراني"],["labOmega","السرعة الزاوية"]])+'<p class="lab-sub">قرص قصوره 1 kg·m² وكتلتان كل منهما 0.5 kg. قرّبهما من المحور ولاحظ سرعة الدوران عند ثبات الزخم الزاوي.</p>';
-}else if(kind==="momentum"){
-el.innerHTML='<summary>⚡ مختبر الدفع | اكتشف أثر القوة وزمن تأثيرها</summary>'+desc+svg('<path d="M35 17V133H300" fill="none" stroke="currentColor" stroke-width="1.5"/><rect id="labArea" x="35" y="55" width="110" height="78" fill="#0891b2" fill-opacity=".25" stroke="#0891b2" stroke-width="2"/><text x="10" y="15" font-size="11" fill="currentColor">F (N)</text><text x="290" y="150" font-size="11" fill="currentColor">t (s)</text><text id="labGraphF" x="30" y="50" text-anchor="end" font-size="10" fill="currentColor"></text><text id="labGraphT" x="145" y="146" text-anchor="middle" font-size="10" fill="currentColor"></text>')+'<div class="lab-controls">'+range("labForce","القوة (N)",2,20,1,10)+range("labDuration","الزمن (s)",.5,5,.5,2)+'</div>'+stats([["labImpulse","الدفع"],["labDeltaP","التغير في الزخم"]])+'<p class="lab-sub">القوة ثابتة في هذه التجربة. غيّر القوة والزمن ولاحظ كيف تتغير المساحة تحت منحنى القوة والزمن.</p>';
-}else{
-el.innerHTML='<summary>💥 مختبر التصادمات | مرن أم غير مرن؟</summary>'+desc+svg('<path d="M18 52H302M18 123H302" stroke="currentColor" stroke-opacity=".3"/><text x="16" y="15" font-size="11" fill="currentColor">Before</text><text x="16" y="87" font-size="11" fill="currentColor">After</text><defs><marker id="labArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d97706"/></marker></defs><g fill="#0891b2"><rect x="65" y="28" width="48" height="22" rx="5"/><rect x="65" y="99" width="48" height="22" rx="5"/></g><g fill="#d97706"><rect x="207" y="28" width="32" height="22" rx="5"/><rect x="207" y="99" width="32" height="22" rx="5"/></g><g stroke="#d97706" stroke-width="2.5" marker-end="url(#labArrow)"><line id="labBefore" x1="117" y1="39" x2="178" y2="39"/><line id="labAfterA" x1="117" y1="110" x2="170" y2="110"/><line id="labAfterB" x1="243" y1="110" x2="290" y2="110"/></g><g font-size="10" fill="currentColor"><text x="89" y="64" text-anchor="middle">2 kg</text><text x="223" y="64" text-anchor="middle">1 kg</text><text id="labV1Svg" x="90" y="140" text-anchor="middle"></text><text id="labV2Svg" x="223" y="140" text-anchor="middle"></text></g>')+'<div class="lab-controls">'+range("labSpeed","سرعة العربة الأولى (m/s)",1,6,.5,3)+'<label for="labType">نوع التصادم<select id="labType"><option value="elastic">مرن تماماً</option><option value="inelastic">عديم المرونة (التصاق)</option></select></label></div>'+stats([["labP","الزخم الكلي"],["labLoss","الطاقة المفقودة"]])+'<p class="lab-sub">العربة الثانية ساكنة قبل التصادم، والنظام معزول. في حالة الالتصاق تتحرك العربتان معًا بالسرعة نفسها؛ تُعرضان متباعدتين فقط لقراءة القيم.</p>';
+const hero=document.querySelector(".hero-card");
+if(hero&&!hero.querySelector(".lesson-identity")){
+const ns="http://www.w3.org/2000/svg";
+const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 200 150");svg.setAttribute("class","lesson-motif");svg.setAttribute("aria-hidden","true");
+const drawings={rotation:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="106" cy="77" r="56"/><circle cx="106" cy="77" r="39" stroke-dasharray="4 5"/><circle cx="106" cy="77" r="20"/><path d="M106 8V146M37 77H175M61 32L151 122M61 122L151 32"/><path d="M30 42A83 83 0 0 1 153 10l-3 13m3-13-14 0"/><path d="M174 105A74 74 0 0 1 69 144"/></g><circle cx="106" cy="77" r="5" fill="currentColor"/>',momentum:'<g fill="none" stroke="currentColor" stroke-width="2"><path d="M15 120H190M15 120V13M27 110L70 81 101 81 146 36 176 36"/><path d="M25 105H176V120H25Z" fill="currentColor" opacity=".15"/><path d="M20 24H176m-12-10 12 10-12 10M47 50H138m-12-10 12 10-12 10"/><circle cx="101" cy="81" r="5" fill="currentColor"/></g>',collision:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="49" cy="75" r="25"/><circle cx="151" cy="75" r="25"/><path d="M9 75H25m-7-7 7 7-7 7M89 75H74m7-7-7 7 7 7M100 35V12M100 138V115M84 37L69 18M116 37L131 18M84 113L69 132M116 113L131 132"/><circle cx="100" cy="75" r="8" stroke-dasharray="3 3"/><path d="M26 111H176M26 39H176" stroke-dasharray="4 5"/></g>'};
+svg.innerHTML=drawings[theme[0]];hero.prepend(svg);
+const label=document.createElement("div");label.className="lesson-identity";const number=document.createElement("bdi");number.textContent=theme[2];label.append(number,document.createTextNode("فيزياء · "+theme[1]));const h=hero.querySelector(".hero-h1");if(h)h.before(label);
 }
-(setup.querySelector(".hero-card")||setup.firstElementChild).after(el);
-const $=id=>el.querySelector("#"+id), num=id=>Number($(id).value), set=(id,v)=>{$(id).textContent=v}, fixed=n=>Number(n.toFixed(2)).toString();
-function update(){
-if(kind==="rotation"){
-const r=num("labRadius"), I=1+r*r, w=4/I;
-set("labRadiusVal",fixed(r));set("labInertia",fixed(I)+" kg·m²");set("labOmega",fixed(w)+" rad/s");
-$("labMass1").setAttribute("cx",160-58*r);$("labMass2").setAttribute("cx",160+58*r);$("labRotor").style.setProperty("--lab-period",(2*Math.PI/w)+"s");
-}else if(kind==="momentum"){
-const f=num("labForce"),t=num("labDuration"),h=100*f/20,b=250*t/5;
-set("labForceVal",fixed(f));set("labDurationVal",fixed(t));set("labImpulse",fixed(f*t)+" N·s");set("labDeltaP",fixed(f*t)+" kg·m/s");
-$("labArea").setAttribute("y",133-h);$("labArea").setAttribute("height",h);$("labArea").setAttribute("width",b);$("labGraphF").setAttribute("y",137-h);set("labGraphF",fixed(f));$("labGraphT").setAttribute("x",35+b);set("labGraphT",fixed(t));
-}else{
-const v=num("labSpeed"),elastic=$("labType").value==="elastic",a=elastic?v/3:2*v/3,b=elastic?4*v/3:2*v/3,loss=elastic?0:v*v-(a*a+.5*b*b);
-set("labSpeedVal",fixed(v));set("labP",fixed(2*v)+" kg·m/s");set("labLoss",fixed(loss)+" J");
-$("labBefore").setAttribute("x2",117+v*12);$("labAfterA").setAttribute("x2",117+a*12);$("labAfterB").setAttribute("x2",243+b*7);set("labV1Svg",fixed(a)+" m/s");set("labV2Svg",fixed(b)+" m/s");
-}
-}
-el.addEventListener("input",update);el.addEventListener("change",update);update();
+const hud=document.querySelector(".exam-hud");if(hud&&!hud.querySelector(".lesson-exam-strip")){const strip=document.createElement("div");strip.className="lesson-exam-strip";strip.textContent="الفصل "+theme[2]+" · "+theme[1];hud.prepend(strip)}
 })();
