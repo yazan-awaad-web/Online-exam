@@ -1,0 +1,233 @@
+{
+  "lesson": "غروب الأندلس",
+  "questions": [
+    {
+      "id": "ar2020_andalus_1",
+      "directorate": "خان يونس",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ممّ استمدّ عزيز أباظة مادة مسرحياته وحوادثها؟",
+      "options": [
+        "من التاريخ",
+        "من البطولات الإسلامية",
+        "من القومية",
+        "من كل ما سبق"
+      ],
+      "correctIndex": 3,
+      "explanation": "استمد مادتها من التاريخ والبطولات الإسلامية والقومية.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 16,
+        "original": "الأول / 3",
+        "answer_page": 21,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_2",
+      "directorate": "شرق غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "أيّ من المسرحيات الآتية من مسرحيات الشاعر عزيز أباظة؟",
+      "options": [
+        "قمبيز",
+        "أهل الكهف",
+        "قيس وليلى",
+        "شجرة الدر"
+      ],
+      "correctIndex": 3,
+      "explanation": "شجرة الدر من مسرحيات عزيز أباظة.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 40,
+        "original": "الأول / 3",
+        "answer_page": 45,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_3",
+      "directorate": "شرق غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "إلام ترمز كلمة «سيل» في قوله: «فإنه سيلٌ طغى»؟",
+      "options": [
+        "عامة الشعب",
+        "العملاء والخونة",
+        "جيش الإسبان",
+        "رؤوس العشائر"
+      ],
+      "correctIndex": 2,
+      "explanation": "يرمز السيل إلى جيش الإسبان.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 41,
+        "original": "الأول / 18",
+        "answer_page": 45,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_4",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "أيّ المدن الأندلسية التالية التي استوحى عزيز أباظة سقوطها في هذه المسرحية؟",
+      "options": [
+        "قرطبة",
+        "إشبيلية",
+        "غرناطة",
+        "طليطلة"
+      ],
+      "correctIndex": 2,
+      "explanation": "تتناول المسرحية سقوط غرناطة.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 51,
+        "original": "الأول / 2",
+        "answer_page": 57,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_5",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما المقصود من قول أبي القاسم: «يهون الهوان على المرغم»؟",
+      "options": [
+        "المضطر يقبل الذل",
+        "رفض المضطر للهوان",
+        "عزة النفس والكرامة",
+        "الترفع عن الإهانة"
+      ],
+      "correctIndex": 0,
+      "explanation": "المضطر يقبل الذل والهوان تحت الإكراه.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 51,
+        "original": "الأول / 3",
+        "answer_page": 57,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_6",
+      "directorate": "غرب غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما التركيب الذي كنّت به السلطانة عائشة الحرّة عن صفة الذل والهوان؟",
+      "options": [
+        "أمة دبَّ فيها الفساد",
+        "عبيد العصا",
+        "غلوتم بإسفافكم",
+        "سحقًا لكم"
+      ],
+      "correctIndex": 1,
+      "explanation": "عبيد العصا كناية عن الذل والخضوع.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 69,
+        "original": "الأول / 2",
+        "answer_page": null,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "حل مستنبط",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_andalus_7",
+      "directorate": "خان يونس",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "من مسرحية «غروب الأندلس»، أيّ مما يأتي يمثل سببين لضعف الشعب ذكرهما ابن سراج وعائشة؟",
+      "options": [
+        "خيانة الحاكم واختلاق الإشاعات الكاذبة",
+        "قلة عدد الشعراء وبعد المدن",
+        "تغير المناخ وقلة الأمطار",
+        "ضعف التجارة وندرة المعادن"
+      ],
+      "correctIndex": 0,
+      "explanation": "جاء في الحل النموذجي: خيانة الحاكم واختلاق الإشاعات الكاذبة وخيانة رهط من الشعب.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "غروب الأندلس",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 18,
+        "original": "الثالث / 3 / أ",
+        "answer_page": 23,
+        "change": "تحويل سؤال مقالي",
+        "answer_status": "مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    }
+  ],
+  "duplicates": [
+    "شمال غزة ص74: يهون الهوان على المرغم",
+    "شمال غزة ص76: مصدر مادة المسرحيات"
+  ]
+}
