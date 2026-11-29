@@ -210,6 +210,21 @@ html:is([data-lesson=current],[data-lesson=dc]) .results-banner{background:linea
 html:is([data-lesson=current],[data-lesson=dc]) .explanation-box{background:rgba(var(--lesson-rgb),.12)}
 html:is([data-lesson=current],[data-lesson=dc])[data-theme=light] :is(.stat-box,.hud-pill,.hud-pill.answered-colored,.hud-pill.streak,.timer-pill:not(.danger),.option-letter){background:rgba(var(--lesson-rgb),.14);color:var(--lesson-light-ink)}
 
+
+/* V8: distinct electric palettes, no layout changes */
+html[data-lesson=current]{--lesson-a:#007f83;--lesson-b:#005a76;--lesson-rgb:35,215,205;--lesson-ink:#9ff9ed;--lesson-edge:#35e0cf;--lesson-second:#f4bd59;--lesson-light-ink:#00676b;--lesson-light:#e4f7f5;--lesson-light-card:#f5fffd;--electric-bg:#071e26;--electric-card:#10343d;--electric-input:#092831;--electric-hover:#19454b;--electric-hero:linear-gradient(125deg,#076a70,#10434e 65%,#10343d);--electric-hero-light:linear-gradient(125deg,#aeece4,#f0fffa);--electric-action:linear-gradient(120deg,#007e80,#075b83)}
+html[data-lesson=dc]{--lesson-a:#185dc4;--lesson-b:#16448c;--lesson-rgb:71,161,255;--lesson-ink:#b9e0ff;--lesson-edge:#55baff;--lesson-second:#e6a16a;--lesson-light-ink:#164e9d;--lesson-light:#e9f2ff;--lesson-light-card:#f8fbff;--electric-bg:#091a34;--electric-card:#142f55;--electric-input:#0c2444;--electric-hover:#1b416d;--electric-hero:linear-gradient(125deg,#164f9e,#1b3b69 65%,#142f55);--electric-hero-light:linear-gradient(125deg,#bfdcff,#f3f8ff);--electric-action:linear-gradient(120deg,#1764c7,#16468f)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.top-header,.hero-card,.config-card,.exam-hud,.nav-card,.question-card,.results-card){border-color:rgba(var(--lesson-rgb),.48)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.hero-card,.question-card,.results-card)::before{height:3px;background:linear-gradient(90deg,var(--lesson-second),var(--lesson-edge),var(--lesson-a))}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.config-card,.exam-hud,.nav-card,.question-card,.results-card){background:linear-gradient(140deg,rgba(var(--lesson-rgb),.13),transparent 70%),var(--bg-card)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.section-heading,.nav-header-row,.lesson-question-heading){color:var(--lesson-tone)}
+html:is([data-lesson=current],[data-lesson=dc]) .stat-box:nth-child(3) .stat-num{color:var(--lesson-second)}
+html:is([data-lesson=current],[data-lesson=dc])[data-theme=light] .stat-box:nth-child(3) .stat-num{color:#925018}
+html:is([data-lesson=current],[data-lesson=dc]) .timer-pill:not(.danger){border-color:var(--lesson-second)}
+html:is([data-lesson=current],[data-lesson=dc]) .option-card:not(.selected){border-color:rgba(var(--lesson-rgb),.35)}
+html:is([data-lesson=current],[data-lesson=dc]) .progress-fill{background:linear-gradient(90deg,var(--lesson-a),var(--lesson-edge),var(--lesson-second))}
+html:is([data-lesson=current],[data-lesson=dc]) .hero-card .lesson-motif{opacity:.30}
+
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -251,6 +266,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["current","dc"].includes(theme[0])?"7":"4";
+document.documentElement.dataset.visualVersion=["current","dc"].includes(theme[0])?"8":"4";
 
 })();
