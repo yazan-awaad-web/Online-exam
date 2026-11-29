@@ -443,6 +443,35 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 
 /* V17: copper and slate-blue rotation identity; V16 semantic question colors unchanged. */
 html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#985a43;--lesson-b:#795345;--lesson-rgb:207,145,116;--lesson-ink:#edc5af;--lesson-edge:#cf967e;--lesson-second:#95b7d5;--lesson-light-ink:#854b36;--electric-action:linear-gradient(125deg,#985a43,#795345);--grad-brand:var(--electric-action);--cta-action:linear-gradient(125deg,#356c92,#31567a)}
+
+/* V18: approved angular technical accents, reusable lesson effect system. */
+html[data-lesson][data-lesson=collision][data-theme]{--lesson-a:#628e32;--lesson-b:#36734e;--lesson-rgb:166,208,90;--lesson-ink:#d1ee97;--lesson-edge:#a6d85a;--lesson-second:#79d5e2;--lesson-light-ink:#486b21;--electric-action:linear-gradient(125deg,#628e32,#36734e);--grad-brand:var(--electric-action);--cta-action:linear-gradient(120deg,#4a782b,#2b6040);--effect-alt:#79d5e2;--effect-alt-light:#236b7a}
+html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#287f82;--lesson-b:#24618b;--lesson-rgb:75,189,190;--lesson-ink:#a1e8e7;--lesson-edge:#72d5d7;--lesson-second:#87c3eb;--lesson-light-ink:#17666d;--electric-action:linear-gradient(125deg,#287f82,#24618b);--grad-brand:var(--electric-action);--cta-action:linear-gradient(120deg,#146f80,#275d95);--effect-alt:#87c3eb;--effect-alt-light:#235c89}
+html[data-lesson][data-lesson=momentum][data-theme]{--effect-alt:#8bb9ee;--effect-alt-light:#2d5f91}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--bg-primary:#0e1822;--bg-card:#1a2734;--bg-input:#121f2b;--bg-secondary:#151f2b;--border-subtle:#344653;--effect-alt-ink:var(--effect-alt)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--effect-alt-ink:var(--effect-alt-light)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 0% 0%,rgba(var(--lesson-rgb),.13),transparent 48%),var(--bg-card);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,rgba(var(--lesson-rgb),.13) 0%,rgba(var(--lesson-rgb),.13) 2.4%,transparent 2.5%,transparent 3.7%,rgba(var(--lesson-rgb),.08) 3.8%,rgba(var(--lesson-rgb),.08) 5.5%,transparent 5.6%),linear-gradient(315deg,rgba(var(--lesson-rgb),.10) 0%,rgba(var(--lesson-rgb),.10) 3%,transparent 3.1%);}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card > :not(.lesson-motif){z-index:1}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card::before{height:2px;background:linear-gradient(90deg,var(--lesson-edge),transparent 72%)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-motif{opacity:.25;color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card #heroBadgeTag{border-color:var(--lesson-edge);box-shadow:0 0 9px rgba(var(--lesson-rgb),.19),inset 0 0 7px rgba(var(--lesson-rgb),.09)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card #heroBadgeTag::before,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card #heroBadgeTag::after{width:18%;height:2px;opacity:.7}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-identity{border-color:var(--lesson-edge);box-shadow:0 0 7px rgba(var(--lesson-rgb),.11)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-identity bdi{background:var(--electric-action);color:#fff;border-color:var(--lesson-edge)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .stat-box{border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .stat-box:nth-child(1){border-color:rgba(var(--lesson-rgb),.55)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .stat-box:nth-child(2){border-color:var(--effect-alt-ink)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .stat-box:nth-child(3){border-color:var(--stat-gold)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card #bankEssayCount{color:var(--effect-alt-ink)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card #statMaxScoreVal{color:var(--stat-gold)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .config-card{position:relative}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .config-card::before{content:"";position:absolute;top:0;left:7%;right:7%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--lesson-edge),transparent)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #startExamBtn{position:relative;overflow:hidden;isolation:isolate;border-color:var(--lesson-edge);background:var(--cta-action);box-shadow:0 0 9px rgba(var(--lesson-rgb),.15)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #startExamBtn::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.10) 5%,transparent 5.1%,transparent 7%,rgba(255,255,255,.07) 7.1%,rgba(255,255,255,.07) 10%,transparent 10.1%),linear-gradient(315deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.09) 5%,transparent 5.1%)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-line{background:linear-gradient(90deg,transparent,var(--lesson-edge),transparent)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .hero-card #heroBadgeTag,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .hero-card .lesson-identity{border-color:var(--lesson-a);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] #startExamBtn{box-shadow:none}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -484,6 +513,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=theme[0]==="rotation"?"17":["momentum","collision"].includes(theme[0])?"16":"10";
+document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"18":"10";
 
 })();
