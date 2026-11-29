@@ -2750,6 +2750,35 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
 }
 @media(prefers-reduced-motion:reduce){html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn)::after{animation:none!important;}}
 </style>
+<style id="momentumClockV10">
+/* V10 — live clock and time-based completion ring, not a decorative image. */
+html[data-lesson=momentum][data-theme] #hudTimerDisplay {
+ display:flex!important;align-items:center;justify-content:center;gap:9px;
+ min-width:0;direction:rtl;isolation:isolate;padding:8px 10px!important;
+ background:radial-gradient(ellipse at 90% 45%,#2869ad46,transparent 68%),linear-gradient(145deg,#0e2a48,#07192e)!important;
+ border:1px solid #568dc7!important;color:#f1f7ff!important;
+ --clock-ring:#64d5ff;--clock-track:#4275a46b;--clock-face:#102d4c;
+ --clock-ticks:#94b7d8;--clock-hand:#f4e0a1;--clock-pin:#f4e0a1;
+}
+html[data-lesson=momentum][data-theme] #hudTimerDisplay .exam-live-clock{width:clamp(34px,10vw,54px);height:auto;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 0 6px #369eff44);}
+#hudTimerDisplay .clock-track{stroke:var(--clock-track);}
+#hudTimerDisplay .clock-face{fill:var(--clock-face);stroke:var(--clock-track);stroke-width:.7;}
+#hudTimerDisplay .clock-ticks{stroke:var(--clock-ticks);stroke-width:1.25;}
+#hudTimerDisplay #examClockProgress{stroke:var(--clock-ring);}
+#hudTimerDisplay #examClockHand{stroke:var(--clock-hand);}
+#hudTimerDisplay .clock-pin{fill:var(--clock-pin);}
+#hudTimerDisplay .clock-time{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;}
+#hudTimerDisplay.clock-untimed #examClockProgress{visibility:hidden;}
+html[data-lesson=momentum][data-theme] #hudTimerDisplay.danger{
+ --clock-ring:#ff7b8b;--clock-track:#d45c6c66;--clock-face:#401c2b;--clock-ticks:#f5b4bc;--clock-hand:#fff0d2;--clock-pin:#fff0d2;
+ background:radial-gradient(ellipse at 90% 45%,#a7395544,transparent 72%),#391c2b!important;color:#ffe6e9!important;border-color:#f28291!important;animation:none!important;
+}
+html[data-lesson=momentum][data-theme=light] #hudTimerDisplay:not(.danger){
+ --clock-ring:#216bd5;--clock-track:#aac4e4;--clock-face:#e9f3ff;--clock-ticks:#466e99;--clock-hand:#2156a3;--clock-pin:#2156a3;
+ background:linear-gradient(145deg,#f1f7ff,#dcecff)!important;color:#163e78!important;border-color:#9bb9e0!important;
+}
+@media(max-width:360px){html[data-lesson=momentum][data-theme] #hudTimerDisplay{gap:5px;padding-inline:5px!important;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -2830,9 +2859,10 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
             <select id="timerModeSelect" class="form-control">
               <option value="per_question">مؤقت زمني محدد تلقائياً لكل سؤال</option>
               <option value="elapsed">بدون مؤقت</option>
-              <option value="20">20 دقيقة</option>
+              <option value="15">15 دقيقة</option>
+              <option value="25">25 دقيقة</option>
+              <option value="35">35 دقيقة</option>
               <option value="45">45 دقيقة</option>
-              <option value="90">90 دقيقة</option>
             </select>
           </div>
         </div>
@@ -2858,7 +2888,14 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
         <div class="hud-status-bar">
           <div class="hud-top-row">
             <span class="hud-pill" id="hudQuestionCounter">السؤال 1 من 57</span>
-            <span class="timer-pill" id="hudTimerDisplay">00:00</span>
+            <span class="timer-pill" id="hudTimerDisplay" role="timer" aria-label="وقت الامتحان"><svg class="exam-live-clock" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="32" r="29" class="clock-track" fill="none" stroke-width="3"/>
+<circle id="examClockProgress" cx="32" cy="32" r="29" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 32 32)" fill="none" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="24" class="clock-face"/>
+<g class="clock-ticks" stroke-linecap="round"><path d="M32 11V16" transform="rotate(0 32 32)"/><path d="M32 11V14" transform="rotate(30 32 32)"/><path d="M32 11V14" transform="rotate(60 32 32)"/><path d="M32 11V16" transform="rotate(90 32 32)"/><path d="M32 11V14" transform="rotate(120 32 32)"/><path d="M32 11V14" transform="rotate(150 32 32)"/><path d="M32 11V16" transform="rotate(180 32 32)"/><path d="M32 11V14" transform="rotate(210 32 32)"/><path d="M32 11V14" transform="rotate(240 32 32)"/><path d="M32 11V16" transform="rotate(270 32 32)"/><path d="M32 11V14" transform="rotate(300 32 32)"/><path d="M32 11V14" transform="rotate(330 32 32)"/></g>
+<path id="examClockHand" d="M32 35V13" stroke-linecap="round" stroke-width="2.5" transform="rotate(0 32 32)"/>
+<circle cx="32" cy="32" r="2.8" class="clock-pin"/>
+</svg><bdi id="examClockTime" class="clock-time">00:00</bdi></span>
           </div>
           <div class="hud-second-row">
             <span class="hud-pill streak" id="hudStreakCounter">🔥 سلسلة الحل: 0</span>
@@ -3527,7 +3564,7 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
       let countdownSeconds = null;
       if (timerMode === "per_question") {
         countdownSeconds = selected.reduce((acc, q) => acc + (q.type === "essay" ? 135 : 65), 0);
-      } else if (["20", "45", "90"].includes(timerMode)) {
+      } else if (["15", "25", "35", "45"].includes(timerMode)) {
         countdownSeconds = Number(timerMode) * 60;
       }
 
@@ -3541,7 +3578,8 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
         shownMilestones: {},
         timerMode,
         elapsedSeconds: 0,
-        remainingSeconds: countdownSeconds
+        remainingSeconds: countdownSeconds,
+        totalSeconds: countdownSeconds
       };
 
       setupView.classList.add("hidden");
@@ -3558,22 +3596,24 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
 
     function startTimerLoop() {
       if (timerInterval) clearInterval(timerInterval);
+      const startedAt = Date.now();
+      const activeSession = session;
       updateTimerLabel();
       timerInterval = setInterval(() => {
-        if (!session) return;
-        session.elapsedSeconds += 1;
-        if (session.remainingSeconds !== null) {
-          session.remainingSeconds -= 1;
-          if (session.remainingSeconds <= 0) {
-            session.remainingSeconds = 0;
+        if (!session || session !== activeSession) return;
+        session.elapsedSeconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+        if (session.totalSeconds !== null) {
+          session.remainingSeconds = Math.max(0, session.totalSeconds - session.elapsedSeconds);
+          if (session.remainingSeconds === 0) {
             updateTimerLabel();
             clearInterval(timerInterval);
+            timerInterval = null;
             finalizeExamSubmission();
             return;
           }
         }
         updateTimerLabel();
-      }, 1000);
+      }, 250);
     }
 
     function formatTime(sec) {
@@ -3588,13 +3628,18 @@ html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
     function updateTimerLabel() {
       const el = document.getElementById("hudTimerDisplay");
       if (!session) return;
-      if (session.remainingSeconds !== null) {
-        el.textContent = `⏱️ ${formatTime(session.remainingSeconds)}`;
-        el.classList.toggle("danger", session.remainingSeconds <= 60);
-      } else {
-        el.textContent = `🕒 ${formatTime(session.elapsedSeconds)}`;
-        el.classList.remove("danger");
-      }
+      const timed = session.totalSeconds !== null;
+      const fraction = timed ? Math.max(0, Math.min(1, (session.totalSeconds - session.remainingSeconds) / session.totalSeconds)) : 0;
+      const angle = timed ? fraction * 360 : (session.elapsedSeconds % 60) * 6;
+      const time = formatTime(timed ? session.remainingSeconds : session.elapsedSeconds);
+      const label = document.getElementById("examClockTime");
+      if (label.textContent !== time) label.textContent = time;
+      el.classList.toggle("danger", timed && session.remainingSeconds <= 60);
+      el.classList.toggle("clock-untimed", !timed);
+      el.classList.toggle("clock-finished", timed && session.remainingSeconds === 0);
+      document.getElementById("examClockProgress").setAttribute("stroke-dasharray", (fraction * 100).toFixed(4) + " 100");
+      document.getElementById("examClockHand").setAttribute("transform", "rotate(" + angle.toFixed(3) + " 32 32)");
+      el.setAttribute("aria-label", timed ? "الوقت المتبقي " + time : "الوقت المنقضي " + time);
     }
 
     function isQuestionAnswered(q) {
