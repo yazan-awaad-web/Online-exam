@@ -317,10 +317,7 @@ html[data-lesson] :is(.points-chip,.part-pts-tag,.explanation-box){background:rg
 html[data-lesson] .results-banner{background:var(--bg-input);border-color:var(--border-subtle)}
 
 
-/* V11 low-glare study palette, lessons 01–03 only */
-html[data-lesson][data-lesson=momentum][data-theme]{--lesson-a:#416b59;--lesson-b:#355748;--lesson-rgb:113,164,138;--lesson-ink:#b6d4c3;--lesson-edge:#81b397;--lesson-second:#a7c6b1;--lesson-light-ink:#315e49;--electric-action:linear-gradient(125deg,#416b59,#355748);--grad-brand:var(--electric-action)}
-html[data-lesson][data-lesson=collision][data-theme]{--lesson-a:#3f6882;--lesson-b:#34576d;--lesson-rgb:115,158,187;--lesson-ink:#b8d4e5;--lesson-edge:#86afc8;--lesson-second:#a9c8d9;--lesson-light-ink:#365c73;--electric-action:linear-gradient(125deg,#3f6882,#34576d);--grad-brand:var(--electric-action)}
-html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#6d6089;--lesson-b:#584d75;--lesson-rgb:153,140,181;--lesson-ink:#d1c6e1;--lesson-edge:#a99ac5;--lesson-second:#c0b2d6;--lesson-light-ink:#625177;--electric-action:linear-gradient(125deg,#6d6089,#584d75);--grad-brand:var(--electric-action)}
+/* V12 balanced two-tone identities, lessons 01–03 only */
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--bg-primary:#111923;--bg-secondary:#151f2a;--bg-card:#1b2734;--bg-input:#141e29;--bg-card-hover:#253343;--text-primary:#e7edf4;--text-secondary:#b9c5d2;--text-muted:#99a9b9;--lesson-tone:var(--lesson-ink);--border-subtle:rgba(165,183,205,.20)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--bg-primary:#eef2f5;--bg-secondary:#f8fafb;--bg-card:#fcfdfe;--bg-input:#f3f6f8;--bg-card-hover:#e9eef2;--text-primary:#263547;--text-secondary:#526478;--text-muted:#617387;--lesson-tone:var(--lesson-light-ink);--border-subtle:rgba(75,99,128,.22)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] body{background-image:none}
@@ -344,6 +341,28 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .progress-fill{background:linear-gradient(90deg,var(--lesson-a),var(--lesson-edge));box-shadow:none}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.points-chip,.part-pts-tag,.explanation-box){background:rgba(var(--lesson-rgb),.07)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .results-banner{background:var(--bg-input);border-color:var(--border-subtle)}
+
+html[data-lesson][data-lesson=momentum][data-theme]{--lesson-a:#28765f;--lesson-b:#285b62;--lesson-rgb:99,171,148;--lesson-ink:#c0e5d6;--lesson-edge:#79bca5;--lesson-second:#8bbbc0;--lesson-light-ink:#235f53;--electric-action:linear-gradient(125deg,#28765f,#285b62);--grad-brand:var(--electric-action)}
+html[data-lesson][data-lesson=momentum][data-theme][data-theme=dark]{--bg-primary:#122522;--bg-secondary:#192e2a;--bg-card:#203b35;--bg-input:#172e2b;--bg-card-hover:#29483f;--border-subtle:rgba(var(--lesson-rgb),.26);--study-hero:linear-gradient(125deg,#2a5045,#24414a);--study-panel:linear-gradient(145deg,#203b35,#192e2a)}
+html[data-lesson][data-lesson=momentum][data-theme][data-theme=light]{--bg-primary:#eaf3ef;--bg-secondary:#f2f8f5;--bg-card:#f9fcfa;--bg-input:#eef6f2;--bg-card-hover:#e0eee7;--border-subtle:rgba(var(--lesson-rgb),.35);--study-hero:linear-gradient(125deg,#d7eae0,#dcebed);--study-panel:linear-gradient(145deg,#f9fcfa,#f2f8f5)}
+
+html[data-lesson][data-lesson=collision][data-theme]{--lesson-a:#376c91;--lesson-b:#405f79;--lesson-rgb:116,167,201;--lesson-ink:#c8e0ef;--lesson-edge:#88b5d2;--lesson-second:#c9a67d;--lesson-light-ink:#315b78;--electric-action:linear-gradient(125deg,#376c91,#405f79);--grad-brand:var(--electric-action)}
+html[data-lesson][data-lesson=collision][data-theme][data-theme=dark]{--bg-primary:#152333;--bg-secondary:#1c2d40;--bg-card:#263e54;--bg-input:#1d3044;--bg-card-hover:#2e4a61;--border-subtle:rgba(var(--lesson-rgb),.26);--study-hero:linear-gradient(125deg,#345571,#293c53);--study-panel:linear-gradient(145deg,#263e54,#1c2d40)}
+html[data-lesson][data-lesson=collision][data-theme][data-theme=light]{--bg-primary:#edf3f8;--bg-secondary:#f3f7fb;--bg-card:#fafcfe;--bg-input:#eef4f9;--bg-card-hover:#e0ebf4;--border-subtle:rgba(var(--lesson-rgb),.35);--study-hero:linear-gradient(125deg,#dae8f4,#e9e4dc);--study-panel:linear-gradient(145deg,#fafcfe,#f3f7fb)}
+
+html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#7460a4;--lesson-b:#4f6396;--lesson-rgb:161,146,208;--lesson-ink:#e0d7f5;--lesson-edge:#b6a5df;--lesson-second:#96b1dc;--lesson-light-ink:#5b4986;--electric-action:linear-gradient(125deg,#7460a4,#4f6396);--grad-brand:var(--electric-action)}
+html[data-lesson][data-lesson=rotation][data-theme][data-theme=dark]{--bg-primary:#201e32;--bg-secondary:#29263d;--bg-card:#36314e;--bg-input:#29273f;--bg-card-hover:#423b5c;--border-subtle:rgba(var(--lesson-rgb),.26);--study-hero:linear-gradient(125deg,#4b4068,#333c59);--study-panel:linear-gradient(145deg,#36314e,#29263d)}
+html[data-lesson][data-lesson=rotation][data-theme][data-theme=light]{--bg-primary:#f1eef7;--bg-secondary:#f7f4fa;--bg-card:#fcfaff;--bg-input:#f1edf8;--bg-card-hover:#e9e3f3;--border-subtle:rgba(var(--lesson-rgb),.35);--study-hero:linear-gradient(125deg,#e7def3,#dfe7f5);--study-panel:linear-gradient(145deg,#fcfaff,#f7f4fa)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] body{background-image:radial-gradient(ellipse 85% 36% at 10% 0%,rgba(var(--lesson-rgb),.08),transparent 80%)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.top-header,.config-card,.exam-hud,.nav-card,.question-card,.results-card){background:var(--study-panel);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card{background:var(--study-hero);border-color:rgba(var(--lesson-rgb),.37)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-motif{opacity:.16}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-card,.question-card,.results-card)::before{background:linear-gradient(90deg,var(--lesson-edge),var(--lesson-a));height:2px}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-pills-row .pill-tag,#heroBadgeTag,#heroSubBadgeTag){background:rgba(var(--lesson-rgb),.09);border-color:rgba(var(--lesson-rgb),.36)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .stat-box:nth-child(3) .stat-num{color:var(--lesson-second)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .stat-box:nth-child(3) .stat-num{color:var(--lesson-light-ink)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .app-footer.v7-footer{background:var(--study-panel);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-line{background:var(--border-subtle)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -385,6 +404,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"11":"10";
+document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"12":"10";
 
 })();
