@@ -416,21 +416,30 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .hero-card .lesson-motif{opacity:.13}
 @media(prefers-reduced-motion:reduce){html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #heroBadgeTag,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #startExamBtn{animation:none;transition:none}}
 
-/* V15 collision navigation: answer state, review flag and current location are independent. */
-html[data-lesson][data-lesson=collision][data-theme][data-theme=dark]{--nav-idle:#151f2a;--nav-idle-ink:#c7d0dc;--nav-idle-border:#455363;--nav-done:#205b3b;--nav-done-ink:#e0ffeb;--nav-done-border:#6cc991;--nav-current:#b8a2f1;--nav-flag:#efc46e}
-html[data-lesson][data-lesson=collision][data-theme][data-theme=light]{--nav-idle:#f3f5f7;--nav-idle-ink:#435267;--nav-idle-border:#aebbc9;--nav-done:#d3efdb;--nav-done-ink:#175b30;--nav-done-border:#32844e;--nav-current:#7151bb;--nav-flag:#94600d}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn{background:var(--nav-idle);color:var(--nav-idle-ink);border:1.5px solid var(--nav-idle-border);box-shadow:none;outline:none}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.answered{background:var(--nav-done);color:var(--nav-done-ink);border-color:var(--nav-done-border)}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.answered::before{content:"✓";position:absolute;inset-inline-start:3px;top:2px;font:800 10px/1 Arial,sans-serif;color:var(--nav-done-ink);pointer-events:none}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.flagged{border:2px solid var(--nav-flag);box-shadow:none}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.flagged::after{color:var(--nav-flag);text-shadow:none}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.current{outline:2px solid var(--nav-current);outline-offset:1px;box-shadow:none}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.current:not(.answered):not(.flagged){background:var(--nav-idle);color:var(--nav-idle-ink);border-color:var(--nav-current)}
-html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn:focus-visible{outline:2px dashed var(--nav-current);outline-offset:2px}
-html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.gray{background:var(--nav-idle);border:1.5px solid var(--nav-idle-border)}
-html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.green{background:var(--nav-done);border:1px solid var(--nav-done-border)}
-html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.amber{background:var(--nav-flag)}
-html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.ring-blue{background:transparent;border-color:var(--nav-current)}
+
+/* V16: common semantic states independent of lesson branding; preserve technical visual identity. */
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--nav-idle:#17212d;--nav-idle-ink:#d4dce6;--nav-idle-border:#627184;--nav-done:#205b3b;--nav-done-ink:#e3f9e9;--nav-done-border:#79c89b;--nav-current:#b6a1f5;--nav-flag:#edbe68;--flag-active-bg:#49351c;--flag-active-ink:#ffe0a1;--selection-bg:#243d59;--selection-ink:#dcecff;--selection-edge:#81b7f2;--selection-letter:#365d8b}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--nav-idle:#f4f6f9;--nav-idle-ink:#39485a;--nav-idle-border:#8192a4;--nav-done:#d4eddd;--nav-done-ink:#184c2d;--nav-done-border:#307748;--nav-current:#6845b6;--nav-flag:#94600d;--flag-active-bg:#fff0ce;--flag-active-ink:#754709;--selection-bg:#e0edfb;--selection-ink:#21486e;--selection-edge:#3972b1;--selection-letter:#315c8b}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn{background:var(--nav-idle);color:var(--nav-idle-ink);border:2px solid var(--nav-idle-border);box-shadow:none;outline:none;text-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.answered{background:var(--nav-done);color:var(--nav-done-ink);border-color:var(--nav-done-border)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.answered::before{content:"✓";position:absolute;inset-inline-start:3px;top:3px;font:800 10px/1 Arial,sans-serif;color:var(--nav-done-ink);pointer-events:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.flagged{border-color:var(--nav-flag);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.flagged::after{color:var(--nav-flag);text-shadow:none;inset-inline-end:2px;top:1px;line-height:1;pointer-events:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.current{outline:2px solid var(--nav-current);outline-offset:0;box-shadow:inset 0 0 0 2px var(--nav-current)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn.current:not(.answered):not(.flagged){background:var(--nav-idle);color:var(--nav-idle-ink);border-color:var(--nav-idle-border)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #questionNavGrid .nav-q-btn:focus-visible{outline:2px dashed var(--nav-current);outline-offset:0}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .legend-bar .dot.gray{background:var(--nav-idle);border:1.5px solid var(--nav-idle-border)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .legend-bar .dot.green{background:var(--nav-done);border:1.5px solid var(--nav-done-border)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .legend-bar .dot.amber{background:var(--nav-flag)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .legend-bar .dot.ring-blue{background:transparent;border-color:var(--nav-current)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #flagAnchor #toggleFlagBtn{background:var(--bg-input);border-color:var(--nav-idle-border);color:var(--text-primary);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #flagAnchor #toggleFlagBtn:hover{border-color:var(--nav-flag);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #flagAnchor #toggleFlagBtn.active{background:var(--flag-active-bg);border-color:var(--nav-flag);color:var(--flag-active-ink);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card.selected{background:var(--selection-bg);border-color:var(--selection-edge);box-shadow:inset -3px 0 0 var(--selection-edge)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card.selected .option-letter{background:var(--selection-letter);border-color:var(--selection-edge);color:white}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card:not(.selected):hover{border-color:var(--nav-idle-border)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .progress-fill{background:linear-gradient(90deg,#367c58,#62b283);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #hudAnsweredCounter{color:var(--nav-done-ink);background:var(--nav-done);border-color:var(--nav-done-border)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -472,6 +481,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=theme[0]==="collision"?"15":["momentum","rotation"].includes(theme[0])?"14":"10";
+document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"16":"10";
 
 })();
