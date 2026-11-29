@@ -4,7 +4,9 @@ const title=document.title;
 const themes=[
 ["momentum","الزخم الخطي والدفع","01","12 18 1","8 15 1"],
 ["collision","التصادمات","02","9 13 1","4 10 1"],
-["rotation","الحركة الدورانية","03","10 11 1","6 7 1"]
+["rotation","الحركة الدورانية","03","10 11 1","6 7 1"],
+["current","التيار والمقاومة","04"],
+["dc","دارات التيار المستمر","05"]
 ];
 const theme=themes.find(x=>title.includes(x[1]));if(!theme)return;
 document.documentElement.dataset.lesson=theme[0];
@@ -151,6 +153,11 @@ html[data-lesson] .bolt-badge,html[data-lesson] .lesson-exam-strip .lesson-mini-
 html[data-lesson] .app-footer{border-color:var(--border-subtle)}
 html[data-lesson] .shine-btn::after{opacity:.13}
 
+
+/* Lesson 04 and 05: V5 academic palette extensions. */
+html[data-lesson=current]{--lesson-a:#626b3f;--lesson-b:#4f6046;--lesson-rgb:163,178,117;--lesson-ink:#d6dfb5;--lesson-light-ink:#4c602f;--lesson-edge:#b9cb89;--lesson-second:#82966b;--lesson-light:#f2f5ec;--lesson-light-card:#fcfdf9}
+html[data-lesson=dc]{--lesson-a:#65658e;--lesson-b:#4d587a;--lesson-rgb:164,164,207;--lesson-ink:#d9dcf3;--lesson-light-ink:#555c89;--lesson-edge:#b8bde3;--lesson-second:#828cab;--lesson-light:#f1f2fa;--lesson-light-card:#fcfcff}
+
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -158,6 +165,7 @@ if(hero&&!hero.querySelector(".lesson-identity")){
 const ns="http://www.w3.org/2000/svg";
 const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 200 150");svg.setAttribute("class","lesson-motif");svg.setAttribute("aria-hidden","true");
 const drawings={rotation:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="106" cy="77" r="56"/><circle cx="106" cy="77" r="39" stroke-dasharray="4 5"/><circle cx="106" cy="77" r="20"/><path d="M106 8V146M37 77H175M61 32L151 122M61 122L151 32"/><path d="M30 42A83 83 0 0 1 153 10l-3 13m3-13-14 0"/><path d="M174 105A74 74 0 0 1 69 144"/></g><circle cx="106" cy="77" r="5" fill="currentColor"/>',momentum:'<g fill="none" stroke="currentColor" stroke-width="2"><path d="M15 120H190M15 120V13M27 110L70 81 101 81 146 36 176 36"/><path d="M25 105H176V120H25Z" fill="currentColor" opacity=".15"/><path d="M20 24H176m-12-10 12 10-12 10M47 50H138m-12-10 12 10-12 10"/><circle cx="101" cy="81" r="5" fill="currentColor"/></g>',collision:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="49" cy="75" r="25"/><circle cx="151" cy="75" r="25"/><path d="M9 75H25m-7-7 7 7-7 7M89 75H74m7-7-7 7 7 7M100 35V12M100 138V115M84 37L69 18M116 37L131 18M84 113L69 132M116 113L131 132"/><circle cx="100" cy="75" r="8" stroke-dasharray="3 3"/><path d="M26 111H176M26 39H176" stroke-dasharray="4 5"/></g>'};
+drawings.current='<g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 76h37l8-14 12 28 12-28 12 28 12-28 12 28 8-14h62M24 37h47m-10-9 10 9-10 9M119 115h60m-10-9 10 9-10 9"/><circle cx="25" cy="76" r="4"/><circle cx="175" cy="76" r="4"/></g>';drawings.dc='<g fill="none" stroke="currentColor" stroke-width="2"><path d="M22 29H178V121H22V29M22 75h44l8-13 12 26 12-26 12 26 8-13h60M100 29v20m0 13v13"/><path d="M87 49h26m-20 13h14"/><circle cx="22" cy="75" r="4" fill="currentColor"/><circle cx="178" cy="75" r="4" fill="currentColor"/></g>';
 svg.innerHTML=drawings[theme[0]];hero.prepend(svg);
 const label=document.createElement("div");label.className="lesson-identity";const number=document.createElement("bdi");number.textContent=theme[2];label.append(number,document.createTextNode("فيزياء · "+theme[1]));const h=hero.querySelector(".hero-h1");if(h)h.before(label);
 }
@@ -168,6 +176,8 @@ momentum:'<path d="M3 7h17m-5-4 5 4-5 4M3 17h13m-5-4 5 4-5 4"/><path d="M3 11h5M
 collision:'<circle cx="5.5" cy="12" r="3.3"/><circle cx="18.5" cy="12" r="3.3"/><path d="M12 3v4m0 10v4M8.5 5.5l2 3m5-3-2 3M8.5 18.5l2-3m5 3-2-3"/>',
 rotation:'<circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 6.5v11M6.5 12h11M4 8a8.5 8.5 0 0 1 15-1l1-4m-1 4-4-1M20 16a8.5 8.5 0 0 1-15 1l-1 4m1-4 4 1"/>'
 };
+miniPaths.current='<path d="M2 12h3l2-4 3 8 3-8 3 8 2-4h4"/><path d="M4 4h12m-3-3 3 3-3 3"/>';
+miniPaths.dc='<path d="M3 3h18v18H3V3M3 12h5m8 0h5M8 9v6m4-8v10m4-5h-4"/>';
 function miniIcon(cls="lesson-mini-icon"){
 const x=document.createElementNS("http://www.w3.org/2000/svg","svg");
 x.setAttribute("viewBox","0 0 24 24");x.setAttribute("width","24");x.setAttribute("height","24");
