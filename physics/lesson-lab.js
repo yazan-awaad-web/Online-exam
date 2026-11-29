@@ -415,6 +415,22 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .hero-card .lesson-identity{border-color:var(--lesson-a)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .hero-card .lesson-motif{opacity:.13}
 @media(prefers-reduced-motion:reduce){html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #heroBadgeTag,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #startExamBtn{animation:none;transition:none}}
+
+/* V15 collision navigation: answer state, review flag and current location are independent. */
+html[data-lesson][data-lesson=collision][data-theme][data-theme=dark]{--nav-idle:#151f2a;--nav-idle-ink:#c7d0dc;--nav-idle-border:#455363;--nav-done:#205b3b;--nav-done-ink:#e0ffeb;--nav-done-border:#6cc991;--nav-current:#b8a2f1;--nav-flag:#efc46e}
+html[data-lesson][data-lesson=collision][data-theme][data-theme=light]{--nav-idle:#f3f5f7;--nav-idle-ink:#435267;--nav-idle-border:#aebbc9;--nav-done:#d3efdb;--nav-done-ink:#175b30;--nav-done-border:#32844e;--nav-current:#7151bb;--nav-flag:#94600d}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn{background:var(--nav-idle);color:var(--nav-idle-ink);border:1.5px solid var(--nav-idle-border);box-shadow:none;outline:none}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.answered{background:var(--nav-done);color:var(--nav-done-ink);border-color:var(--nav-done-border)}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.answered::before{content:"✓";position:absolute;inset-inline-start:3px;top:2px;font:800 10px/1 Arial,sans-serif;color:var(--nav-done-ink);pointer-events:none}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.flagged{border:2px solid var(--nav-flag);box-shadow:none}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.flagged::after{color:var(--nav-flag);text-shadow:none}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.current{outline:2px solid var(--nav-current);outline-offset:1px;box-shadow:none}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn.current:not(.answered):not(.flagged){background:var(--nav-idle);color:var(--nav-idle-ink);border-color:var(--nav-current)}
+html[data-lesson][data-lesson=collision][data-theme] #questionNavGrid .nav-q-btn:focus-visible{outline:2px dashed var(--nav-current);outline-offset:2px}
+html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.gray{background:var(--nav-idle);border:1.5px solid var(--nav-idle-border)}
+html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.green{background:var(--nav-done);border:1px solid var(--nav-done-border)}
+html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.amber{background:var(--nav-flag)}
+html[data-lesson][data-lesson=collision][data-theme] .legend-bar .dot.ring-blue{background:transparent;border-color:var(--nav-current)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -456,6 +472,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"14":"10";
+document.documentElement.dataset.visualVersion=theme[0]==="collision"?"15":["momentum","rotation"].includes(theme[0])?"14":"10";
 
 })();
