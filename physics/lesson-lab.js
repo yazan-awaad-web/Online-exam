@@ -447,7 +447,8 @@ html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#985a43;--lesson-
 /* V18: approved angular technical accents, reusable lesson effect system. */
 html[data-lesson][data-lesson=collision][data-theme]{--lesson-a:#628e32;--lesson-b:#36734e;--lesson-rgb:166,208,90;--lesson-ink:#d1ee97;--lesson-edge:#a6d85a;--lesson-second:#79d5e2;--lesson-light-ink:#486b21;--electric-action:linear-gradient(125deg,#628e32,#36734e);--grad-brand:var(--electric-action);--cta-action:linear-gradient(120deg,#4a782b,#2b6040);--effect-alt:#79d5e2;--effect-alt-light:#236b7a}
 html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#287f82;--lesson-b:#24618b;--lesson-rgb:75,189,190;--lesson-ink:#a1e8e7;--lesson-edge:#72d5d7;--lesson-second:#87c3eb;--lesson-light-ink:#17666d;--electric-action:linear-gradient(125deg,#287f82,#24618b);--grad-brand:var(--electric-action);--cta-action:linear-gradient(120deg,#146f80,#275d95);--effect-alt:#87c3eb;--effect-alt-light:#235c89}
-html[data-lesson][data-lesson=momentum][data-theme]{--effect-alt:#8bb9ee;--effect-alt-light:#2d5f91}
+/* V19: approved royal-blue momentum identity. */
+html[data-lesson][data-lesson=momentum][data-theme]{--lesson-a:#3766af;--lesson-b:#26477f;--lesson-rgb:113,165,236;--lesson-ink:#b5d7ff;--lesson-edge:#83b8fa;--lesson-second:#a5c9ec;--lesson-light-ink:#28558c;--electric-action:linear-gradient(125deg,#3766af,#26477f);--grad-brand:var(--electric-action);--cta-action:linear-gradient(120deg,#315b82,#254568);--effect-alt:#a5c9ec;--effect-alt-light:#315e8d}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--bg-primary:#0e1822;--bg-card:#1a2734;--bg-input:#121f2b;--bg-secondary:#151f2b;--border-subtle:#344653;--effect-alt-ink:var(--effect-alt)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--effect-alt-ink:var(--effect-alt-light)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 0% 0%,rgba(var(--lesson-rgb),.13),transparent 48%),var(--bg-card);border-color:var(--border-subtle)}
@@ -513,6 +514,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"18":"10";
+document.documentElement.dataset.visualVersion=theme[0]==="momentum"?"19":["collision","rotation"].includes(theme[0])?"18":"10";
 
 })();
