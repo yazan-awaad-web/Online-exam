@@ -2547,6 +2547,51 @@ html[data-theme=light][data-lesson=momentum] #setupView .config-card :is(.form-c
 html[data-theme=light][data-lesson=momentum] #setupView .config-card .form-control::placeholder {color:#667d9a!important;}
 @media(prefers-reduced-motion:reduce){html[data-lesson=momentum][data-theme] #setupView .config-card::before{animation:none!important;}}
 </style>
+<style id="portalSetupV7">
+/* Portal-inspired setup preview; CSS artwork, no changes to exam controls or signature. */
+html[data-lesson=momentum][data-theme] #setupView .config-card{
+ isolation:isolate;position:relative!important;overflow:hidden;
+ border:1px solid #4486c7!important;
+ background:
+ radial-gradient(ellipse 90% 27% at 50% 104%,#0c83d84d,transparent 76%),
+ radial-gradient(ellipse at 50% -10%,#1764a75c,transparent 55%),
+ linear-gradient(155deg,#081a35,#06152b 55%,#09274a)!important;
+ box-shadow:0 8px 24px -16px #2791eb88,inset 0 0 30px #1e61b31a!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card::before{
+ content:"";position:absolute;inset:0;height:auto!important;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse 76% 59% at 50% 43%,transparent 93.5%,#1b70bc77 94%,#70cfffaa 94.4%,#1f75d633 95%,transparent 96%),
+ radial-gradient(ellipse 87% 66% at 50% 43%,transparent 93%,#a77b3933 93.5%,#e0b768a8 94%,#a77b3922 94.5%,transparent 95%),
+ radial-gradient(ellipse 98% 73% at 50% 43%,transparent 94%,#2675c466 94.5%,#4b9bff55 95%,transparent 96%),
+ radial-gradient(ellipse 85% 12% at 50% 96%,transparent 76%,#0c81d86b 78%,#4fc8ffae 80%,transparent 83%),
+ radial-gradient(ellipse 100% 16% at 50% 96%,transparent 76%,#b8884777 78%,#f5ce8599 79%,transparent 82%)!important;
+ background-size:100% 100%!important;box-shadow:none!important;
+ animation:portalPulse 6s ease-in-out infinite;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse 35% 9% at 50% 0%,#63cfff55,transparent 78%),
+ radial-gradient(ellipse 45% 10% at 50% 100%,#1e96f477,transparent 79%),
+ radial-gradient(circle at 7% 21%,#b1dfffaa 0 1px,transparent 2px),
+ radial-gradient(circle at 92% 35%,#ffdf99aa 0 1px,transparent 2px),
+ radial-gradient(circle at 5% 81%,#7ecbffaa 0 1px,transparent 2px),
+ radial-gradient(circle at 95% 78%,#e5c183aa 0 1px,transparent 2px);
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card > *{position:relative;z-index:1;}
+html[data-lesson=momentum][data-theme] #setupView .config-card .section-heading{
+ color:#f1f7ff!important;border-bottom:1px solid #6c9bd64d;
+ text-shadow:0 2px 6px #031124;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card .form-label{color:#dce8fb!important;text-shadow:0 1px 4px #031124;}
+html[data-lesson=momentum][data-theme] #setupView .config-card :is(.form-control,.legend-bar){
+ background:#07192eea!important;color:#f0f5ff!important;border-color:#47709c!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card #startExamBtn{box-shadow:0 3px 17px #278aff55,inset 0 1px 0 #b8e3ff55!important;}
+@keyframes portalPulse{0%,100%{opacity:.65}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-lesson=momentum][data-theme] #setupView .config-card::before{animation:none!important;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
