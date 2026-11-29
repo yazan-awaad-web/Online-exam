@@ -2131,7 +2131,7 @@
     #lessonTitleTapTarget { cursor:default !important; }
     #lessonTitleTapTarget:active .bolt-badge { transform:none !important; }
     #questionCountSelect { display:flex; align-items:center; cursor:default; background-image:none !important; }
-    .q-prompt,.option-text,.essay-part-label,.review-item,.explanation-box,.formula-math-box,.formula-deck-card,.admin-live-preview { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .q-prompt,.option-text,.essay-part-label,.formula-math-box { white-space:pre-wrap; overflow-wrap:anywhere; }
     #adminPromptTextarea,#adminExplanationTextarea,.admin-opt-input,.admin-part-label,.admin-part-choices { white-space:pre-wrap; }
     .physics-math { white-space:pre; }
     .physics-math-long { white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -2191,6 +2191,24 @@
     #resultsView .review-solution-break { height:8px; }
 
 </style>
+
+<style id="compact-review-v5">
+/* Preserve intentional line breaks in content only, not HTML template indentation. */
+#resultsView #reviewListContainer, #resultsView .review-item, #resultsView .review-item .explanation-box,
+#resultsView .review-item .review-solution-text { white-space:normal; }
+#resultsView .review-item .review-prompt,
+#resultsView .review-item .review-value,
+#resultsView .review-item .review-part-label { white-space:pre-wrap; overflow-wrap:anywhere; }
+#resultsView .review-item { height:auto; min-height:0; line-height:1.65; }
+#resultsView .review-item .review-prompt { margin:8px 0 0; }
+#resultsView .review-item .explanation-box { margin-top:12px; padding:12px 14px; }
+#resultsView .review-item .review-solution-text { display:block; margin-top:5px; }
+#resultsView .review-item .review-solution-line { display:block; margin:0; padding:1px 0; height:auto; min-height:0; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:isolate; text-align:right; }
+#resultsView .review-item .review-solution-break { display:none; }
+.formula-deck-card,.admin-live-preview { white-space:normal; }
+@media(max-width:480px){#resultsView .review-item .explanation-box{padding:10px 11px;} }
+</style>
+
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -3658,7 +3676,7 @@
     function formatReviewSolutionLines(value) {
       return String(value ?? "").split(/\r?\n/).map(line => {
         const clean = line.trim();
-        if (!clean) return '<div class="review-solution-break" aria-hidden="true"></div>';
+        if (!clean) return "";
         const arabic = /[\u0621-\u064A]/.test(clean);
         return `<div class="review-solution-line" dir="${arabic ? "rtl" : "ltr"}">${formatPhysicsText(clean)}</div>`;
       }).join("");

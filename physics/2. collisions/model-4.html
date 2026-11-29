@@ -2131,7 +2131,7 @@
     #lessonTitleTapTarget { cursor:default !important; }
     #lessonTitleTapTarget:active .bolt-badge { transform:none !important; }
     #questionCountSelect { display:flex; align-items:center; cursor:default; background-image:none !important; }
-    .q-prompt,.option-text,.essay-part-label,.review-item,.explanation-box,.formula-math-box,.formula-deck-card,.admin-live-preview { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .q-prompt,.option-text,.essay-part-label,.formula-math-box { white-space:pre-wrap; overflow-wrap:anywhere; }
     #adminPromptTextarea,#adminExplanationTextarea,.admin-opt-input,.admin-part-label,.admin-part-choices { white-space:pre-wrap; }
     .physics-math { white-space:pre; }
     .physics-math-long { white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -2175,6 +2175,24 @@
 @keyframes v7-letterLightDay{0%,100%{color:#176b92}20%{color:#087c75}40%{color:#365b89}55%{color:#926418}72%{color:#365b89}88%{color:#087c75}}
 
 </style>
+
+<style id="compact-review-v5">
+/* Preserve intentional line breaks in content only, not HTML template indentation. */
+#resultsView #reviewListContainer, #resultsView .review-item, #resultsView .review-item .explanation-box,
+#resultsView .review-item .review-solution-text { white-space:normal; }
+#resultsView .review-item .review-prompt,
+#resultsView .review-item .review-value,
+#resultsView .review-item .review-part-label { white-space:pre-wrap; overflow-wrap:anywhere; }
+#resultsView .review-item { height:auto; min-height:0; line-height:1.65; }
+#resultsView .review-item .review-prompt { margin:8px 0 0; }
+#resultsView .review-item .explanation-box { margin-top:12px; padding:12px 14px; }
+#resultsView .review-item .review-solution-text { display:block; margin-top:5px; }
+#resultsView .review-item .review-solution-line { display:block; margin:0; padding:1px 0; height:auto; min-height:0; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:isolate; text-align:right; }
+#resultsView .review-item .review-solution-break { display:none; }
+.formula-deck-card,.admin-live-preview { white-space:normal; }
+@media(max-width:480px){#resultsView .review-item .explanation-box{padding:10px 11px;} }
+</style>
+
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -3629,6 +3647,15 @@
       scrollExamPageTop();
     }
 
+    function formatReviewSolutionLines(value) {
+      return String(value ?? "").split(/\r\n?|\n/).map(line => {
+        const clean = line.trim();
+        if (!clean) return "";
+        const arabic = /[\u0621-\u064A]/.test(clean);
+        return `<div class="review-solution-line" dir="${arabic ? "rtl" : "ltr"}">${formatPhysicsText(clean)}</div>`;
+      }).join("");
+    }
+
     function renderReviewItems() {
       if (!session || !session.evaluationItems) return;
       const container = document.getElementById("reviewListContainer");
@@ -3658,11 +3685,11 @@
           ansSection = `
             <div style="font-size: 0.86rem; margin-top: 8px;">
               <div>
-                <strong>إجابتك:</strong> <span style="color: ${it.status === "correct" ? "var(--accent-emerald-bright)" : "#fb7185"};">${formatOptionText(it.userAnswerText)}</span>
+                <strong>إجابتك:</strong> <span style="color: ${it.status === "correct" ? "var(--accent-emerald-bright)" : "#fb7185"};"><span class="review-value">${formatOptionText(it.userAnswerText)}</span></span>
                 ${it.userAnswerImg ? `<img src="${it.userAnswerImg}" alt="صورة إجابتك" class="review-opt-img" />` : ""}
               </div>
               <div style="margin-top:6px;">
-                <strong>الإجابة الصحيحة:</strong> <span style="color: var(--accent-emerald-bright);">${formatOptionText(it.correctAnswerText)}</span>
+                <strong>الإجابة الصحيحة:</strong> <span style="color: var(--accent-emerald-bright);"><span class="review-value">${formatOptionText(it.correctAnswerText)}</span></span>
                 ${it.correctAnswerImg ? `<img src="${it.correctAnswerImg}" alt="صورة الإجابة الصحيحة" class="review-opt-img" />` : ""}
               </div>
             </div>
@@ -3672,8 +3699,8 @@
             const cColor = pd.status === "correct" ? "var(--accent-emerald-bright)" : "#fb7185";
             return `
               <div style="padding: 8px 11px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border-subtle); font-size: 0.84rem;">
-                <div style="font-weight: 700;">${formatPhysicsText(pd.label)} <span style="color: var(--accent-teal);">(${pd.earned}/${pd.max})</span></div>
-                <div>إجابتك: <strong style="color: ${cColor};">${formatPhysicsText(`${pd.userVal} ${pd.unit}`)}</strong> | النموذجية: <strong style="color: var(--accent-emerald-bright);">${formatPhysicsText(`${pd.correctVal} ${pd.unit}`)}</strong></div>
+                <div style="font-weight: 700;"><span class="review-part-label">${formatPhysicsText(pd.label)}</span> <span style="color: var(--accent-teal);">(${pd.earned}/${pd.max})</span></div>
+                <div>إجابتك: <strong style="color: ${cColor};"><span class="review-value">${formatPhysicsText(`${pd.userVal} ${pd.unit}`)}</span></strong> | النموذجية: <strong style="color: var(--accent-emerald-bright);"><span class="review-value">${formatPhysicsText(`${pd.correctVal} ${pd.unit}`)}</span></strong></div>
               </div>
             `;
           }).join("") + `</div>`;
@@ -3685,11 +3712,11 @@
               <span class="source-chip">سؤال #${it.index} • ${it.q.directorate} | ${it.q.year}</span>
               ${statusBadge}
             </div>
-            <div style="font-weight: 700; font-size: 0.94rem;">${formatPhysicsText(it.q.prompt)}</div>
+            <div class="review-prompt" style="font-weight: 700; font-size: 0.94rem;">${formatPhysicsText(it.q.prompt)}</div>
             ${customQImgHtml}
             ${ansSection}
             <div class="explanation-box"><strong>الحل النموذجي والتفسير:</strong>
-${formatPhysicsText(it.q.explanation || "")}</div>
+<div class="review-solution-text">${formatReviewSolutionLines(it.q.explanation || "")}</div></div>
           </div>
         `;
       }).join("");
