@@ -363,6 +363,28 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .stat-box:nth-child(3) .stat-num{color:var(--lesson-light-ink)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .app-footer.v7-footer{background:var(--study-panel);border-color:var(--border-subtle)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-line{background:var(--border-subtle)}
+
+/* V13: neutral reading surfaces, concentrated two-tone accents. Lessons 01–03 only. */
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--bg-primary:#10151c;--bg-secondary:#171d26;--bg-card:#202731;--bg-input:#171e27;--bg-card-hover:#2a3440;--text-primary:#eaf0f6;--text-secondary:#bdc8d5;--text-muted:#9eacbd;--border-subtle:#35404d;--accent-secondary-ink:var(--lesson-second)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--bg-primary:#edf0f4;--bg-secondary:#f4f6f8;--bg-card:#fcfdfe;--bg-input:#f0f3f6;--bg-card-hover:#e7ecf1;--text-primary:#243244;--text-secondary:#4e6073;--text-muted:#607185;--border-subtle:#d2dae3;--accent-secondary-ink:var(--lesson-light-ink)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] body{background-color:var(--bg-primary);background-image:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.top-header,.config-card,.exam-hud,.nav-card,.question-card,.results-card,.app-footer.v7-footer){background:var(--bg-card);border-color:var(--border-subtle);box-shadow:0 5px 18px -13px rgba(0,0,0,.24)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .top-header{border-top:2px solid var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card{background:radial-gradient(ellipse 65% 48% at 0% 0%,rgba(var(--lesson-rgb),.16),transparent 90%),var(--bg-card);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-motif{opacity:.18;color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-card,.question-card,.results-card)::before{height:3px;background:linear-gradient(90deg,var(--lesson-a),var(--lesson-second) 55%,transparent)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.section-heading,.nav-header-row,.hero-h1,.brand-title){color:var(--text-primary)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.stat-box,.hud-pill,.hud-pill.answered-colored,.hud-pill.streak,#hudQuestionCounter,.timer-pill:not(.danger),.form-control,.legend-bar,.icon-btn){background:var(--bg-input);border-color:var(--border-subtle);color:var(--text-primary)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .form-control::placeholder{color:var(--text-muted)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .stat-box .stat-num{color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .stat-box:nth-child(3) .stat-num{color:var(--accent-secondary-ink)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-pills-row .pill-tag,#heroBadgeTag,#heroSubBadgeTag){background:rgba(var(--lesson-rgb),.08);border-color:rgba(var(--lesson-rgb),.30);color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.btn-primary-grad,.btn-next-emerald,.btn-submit-exam,.btn-submit-exam:hover,.bolt-badge,.lesson-question-number,.lesson-identity bdi,.lesson-exam-strip .lesson-mini-icon,.filter-pill.active){background:var(--electric-action);border-color:rgba(var(--lesson-rgb),.42);color:#fff}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .tool-btn.formulas-btn{background:rgba(var(--lesson-rgb),.08);border-color:rgba(var(--lesson-rgb),.35);color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card:not(.selected){background:var(--bg-input);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .results-banner{background:var(--bg-input);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-line{background:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-sub,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .v7-footer-contact{color:var(--text-secondary)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -404,6 +426,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"12":"10";
+document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"13":"10";
 
 })();
