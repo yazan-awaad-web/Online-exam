@@ -1,0 +1,297 @@
+{
+  "lesson": "كم حياة ستعيش",
+  "questions": [
+    {
+      "id": "ar2020_life_1",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما اللحظة الحاسمة التي مثّلت تحوّلًا في حياة دوستيفسكي؟",
+      "options": [
+        "خروجه من السجن",
+        "صدور حكم الإعدام",
+        "القبض عليه",
+        "تخفيف العقوبة"
+      ],
+      "correctIndex": 3,
+      "explanation": "تخفيف العقوبة وفق الإجابة النموذجية، والسؤال المماثل في خان يونس ص 16.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 51,
+        "original": "الأول / 4",
+        "answer_page": 57,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_2",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما دلالة قول ابن عطاء السكندري: «ربّ عمر قصرت آماده واتسعت أبعاده»؟",
+      "options": [
+        "قد يكون العمر قصيرًا زمنيًا ولكنه واسع بالأعمال والإنجازات",
+        "طول العمر يضمن كثرة الإنجازات",
+        "قيمة الحياة في عدد السنوات وحدها",
+        "الإنجاز مشروط بطول العمر"
+      ],
+      "correctIndex": 0,
+      "explanation": "قد يكون عمر الإنسان قصيرًا زمنيًا لكنه متسع في أعماله وإنجازاته.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 53,
+        "original": "الرابع / أ / 6",
+        "answer_page": 60,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_3",
+      "directorate": "غرب غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما المقصود بعبارة: «يظهر فجأة خط النهاية»؟",
+      "options": [
+        "اقتراب المتسابقين نحو نقطة النهاية",
+        "دنوّ لحظة الحياة الحقيقية في الدنيا",
+        "اقتراب الإنسان من تحقيق هدفه",
+        "دنوّ لحظة انتهاء الأجل أو الموت"
+      ],
+      "correctIndex": 3,
+      "explanation": "خط النهاية استعارة عن دنو الأجل.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 69,
+        "original": "الأول / 3",
+        "answer_page": null,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستنبط من النص",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_4",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما التهمة التي أدين بها دوستيفسكي وزملاؤه؟",
+      "options": [
+        "كتابة القصص",
+        "الهروب من السجن",
+        "اقتحامهم المعترك السياسي",
+        "السعي للإطاحة بالنظام"
+      ],
+      "correctIndex": 3,
+      "explanation": "السعي للإطاحة بالنظام، وفق مفتاح الإجابة.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 74,
+        "original": "الثاني / أ / 2",
+        "answer_page": 65,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_5",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما المادة المعجمية لكلمة «الخطا» في قول الكاتب «يحثّون الخطا نحو أهدافهم»؟",
+      "options": [
+        "خ ط ي",
+        "خ ط و",
+        "خ ط أ",
+        "خ ط ط"
+      ],
+      "correctIndex": 1,
+      "explanation": "مادتها المعجمية: خ ط و.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثالث / ب / 1 (الأولى)",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_6",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "أيّ مما يأتي جمع كلمة «الطراز» في قول الكاتب «مقاتلون من الطراز الفريد»؟",
+      "options": [
+        "طرائق",
+        "طرائف",
+        "أطرزة",
+        "طرائد"
+      ],
+      "correctIndex": 2,
+      "explanation": "جمع طراز: طُرُز أو أطرزة.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثالث / ب / 1 (الثانية)",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_7",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "لماذا وصف الكاتب الأشخاص الفاعلين في الحياة بأنهم مقاتلون؟",
+      "options": [
+        "لأنهم لا يشاركون الآخرين تجاربهم",
+        "لأنهم يبتعدون عن التحديات",
+        "لأن الحياة ساحة صراع وتحديات تتطلب مواجهة وعملًا",
+        "لأن تحقيق الأهداف يتحقق بالراحة وحدها"
+      ],
+      "correctIndex": 2,
+      "explanation": "الحياة أم المعارك، وساحتها مليئة بالصراعات، وواهم من طلب فيها السلامة والراحة وحدهما.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثالث / ب / 3",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_8",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما الصورة الفنية في قول الكاتب: «أعمارهم مباركة مثمرة»؟",
+      "options": [
+        "شبه الأعمار بالشجرة المثمرة التي ينتفع منها الآخرون",
+        "شبه الأهداف بأعمار لا تنتهي",
+        "شبه الثمار بالمقاتلين",
+        "شبه الحياة بكتاب مغلق"
+      ],
+      "correctIndex": 0,
+      "explanation": "شبه الأعمار بالشجرة المثمرة التي ينتفع منها الآخرون.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثالث / ب / 4",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_life_9",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما المحسن البديعي بين اللفظين «يخطئون» و«يصححون»؟",
+      "options": [
+        "جناس تام",
+        "طباق",
+        "مقابلة",
+        "سجع"
+      ],
+      "correctIndex": 1,
+      "explanation": "طباق يوضح المعنى ويبرزه، وفق الحل النموذجي.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "كم حياة ستعيش",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثالث / ب / 5",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "مستند إلى الحل النموذجي",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    }
+  ],
+  "notes": [
+    "استبعد السؤال المكرر عن دوستيفسكي في خان يونس ص16",
+    "أُجّل سؤال شرق غزة ص41 عن خصائص الأسلوب إلى التحقق من نص الكتاب"
+  ]
+}
