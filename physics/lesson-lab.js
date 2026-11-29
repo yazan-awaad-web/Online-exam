@@ -316,6 +316,34 @@ html[data-lesson] .progress-fill{background:linear-gradient(90deg,var(--lesson-a
 html[data-lesson] :is(.points-chip,.part-pts-tag,.explanation-box){background:rgba(var(--lesson-rgb),.075)}
 html[data-lesson] .results-banner{background:var(--bg-input);border-color:var(--border-subtle)}
 
+
+/* V11 low-glare study palette, lessons 01–03 only */
+html[data-lesson][data-lesson=momentum][data-theme]{--lesson-a:#416b59;--lesson-b:#355748;--lesson-rgb:113,164,138;--lesson-ink:#b6d4c3;--lesson-edge:#81b397;--lesson-second:#a7c6b1;--lesson-light-ink:#315e49;--electric-action:linear-gradient(125deg,#416b59,#355748);--grad-brand:var(--electric-action)}
+html[data-lesson][data-lesson=collision][data-theme]{--lesson-a:#3f6882;--lesson-b:#34576d;--lesson-rgb:115,158,187;--lesson-ink:#b8d4e5;--lesson-edge:#86afc8;--lesson-second:#a9c8d9;--lesson-light-ink:#365c73;--electric-action:linear-gradient(125deg,#3f6882,#34576d);--grad-brand:var(--electric-action)}
+html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#6d6089;--lesson-b:#584d75;--lesson-rgb:153,140,181;--lesson-ink:#d1c6e1;--lesson-edge:#a99ac5;--lesson-second:#c0b2d6;--lesson-light-ink:#625177;--electric-action:linear-gradient(125deg,#6d6089,#584d75);--grad-brand:var(--electric-action)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=dark]{--bg-primary:#111923;--bg-secondary:#151f2a;--bg-card:#1b2734;--bg-input:#141e29;--bg-card-hover:#253343;--text-primary:#e7edf4;--text-secondary:#b9c5d2;--text-muted:#99a9b9;--lesson-tone:var(--lesson-ink);--border-subtle:rgba(165,183,205,.20)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light]{--bg-primary:#eef2f5;--bg-secondary:#f8fafb;--bg-card:#fcfdfe;--bg-input:#f3f6f8;--bg-card-hover:#e9eef2;--text-primary:#263547;--text-secondary:#526478;--text-muted:#617387;--lesson-tone:var(--lesson-light-ink);--border-subtle:rgba(75,99,128,.22)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] body{background-image:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.top-header,.hero-card,.config-card,.exam-hud,.nav-card,.question-card,.results-card){background:var(--bg-card);border-color:var(--border-subtle);box-shadow:0 5px 18px -12px rgba(0,0,0,.30)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card{background:linear-gradient(125deg,rgba(var(--lesson-rgb),.06),transparent 70%),var(--bg-card)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .top-header{border-top:2px solid var(--lesson-a)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-card,.question-card,.results-card)::before{height:2px;background:linear-gradient(90deg,var(--lesson-edge),var(--lesson-a),transparent)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .hero-card .lesson-motif{opacity:.09}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-h1,.brand-title,.section-heading,.nav-header-row){color:var(--text-primary)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.hero-pills-row .pill-tag,#heroBadgeTag,#heroSubBadgeTag,.tool-btn.formulas-btn,.tool-btn.formulas-btn:hover){background:rgba(var(--lesson-rgb),.07);border-color:rgba(var(--lesson-rgb),.30);color:var(--lesson-tone);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.stat-box,.hud-pill,.hud-pill.answered-colored,.hud-pill.streak,#hudQuestionCounter,.timer-pill:not(.danger)){background:var(--bg-input);border-color:var(--border-subtle);color:var(--text-primary);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .stat-box .stat-num,html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .stat-box:nth-child(3) .stat-num{color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.btn-primary-grad,.btn-next-emerald,.btn-submit-exam,.btn-submit-exam:hover,.bolt-badge,.lesson-question-number,.lesson-identity bdi,.lesson-exam-strip .lesson-mini-icon,.filter-pill.active){background:var(--electric-action);color:#fff;border-color:rgba(var(--lesson-rgb),.34);box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.lesson-exam-strip,.lesson-question-heading){border-color:var(--border-subtle);color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card:not(.selected){background:var(--bg-input);border-color:var(--border-subtle)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-letter{background:var(--bg-card);border-color:var(--border-subtle);color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card.selected{background:rgba(var(--lesson-rgb),.10);border-color:var(--lesson-edge)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme][data-theme=light] .option-card.selected{border-color:var(--lesson-a)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card.selected .option-letter{background:var(--electric-action);color:white}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .nav-q-btn.current:not(.answered):not(.flagged){background:rgba(var(--lesson-rgb),.10);color:var(--lesson-tone)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .progress-fill{background:linear-gradient(90deg,var(--lesson-a),var(--lesson-edge));box-shadow:none}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] :is(.points-chip,.part-pts-tag,.explanation-box){background:rgba(var(--lesson-rgb),.07)}
+html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .results-banner{background:var(--bg-input);border-color:var(--border-subtle)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -357,6 +385,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion="10";
+document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"11":"10";
 
 })();
