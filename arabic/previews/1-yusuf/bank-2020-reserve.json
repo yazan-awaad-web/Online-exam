@@ -1,0 +1,239 @@
+{
+  "lesson": "اشتدي أزمة تنفرجي",
+  "year": 2020,
+  "region": "غزة",
+  "status": "دفعة إضافية مرشحة، ليست نموذجًا منشورًا للطلاب",
+  "questions": [
+    {
+      "id": "ar2020_yusuf_extra_1",
+      "directorate": "غرب غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما الأصل اللغوي لكلمة «عشاء» في قوله تعالى: ﴿وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ﴾؟",
+      "options": [
+        "ع ش و",
+        "ع ش ي",
+        "ع ش أ",
+        "ع ش ع"
+      ],
+      "correctIndex": 0,
+      "explanation": "أصل عشاء من عشا يعشو؛ الهمزة منقلبة عن واو.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 70,
+        "original": "الثاني / أ / 1 (الأولى)",
+        "answer_page": null,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "ما الأصل اللغوي لكلمة «عشاء» في قوله تعالى: ﴿وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ﴾؟",
+        "answer_status": "حل مستنبط من النص؛ لا يتوفر مفتاح في التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_2",
+      "directorate": "غرب غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما المعنى المعجمي لكلمة «سوَّلت» في قوله تعالى: ﴿بَلْ سَوَّلَتْ لَكُمْ أَنْفُسُكُمْ أَمْرًا﴾؟",
+      "options": [
+        "أخفت",
+        "زيّنت",
+        "أنكرت",
+        "أبطلت"
+      ],
+      "correctIndex": 1,
+      "explanation": "سوّلت: زيّنت وسهّلت الأمر.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 70,
+        "original": "الثاني / أ / 1 (الثانية)",
+        "answer_page": null,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "ما المعنى المعجمي لكلمة «سوَّلت» في قوله تعالى: ﴿بَلْ سَوَّلَتْ لَكُمْ أَنْفُسُكُمْ أَمْرًا﴾؟",
+        "answer_status": "حل مستنبط من النص؛ لا يتوفر مفتاح في التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_3",
+      "directorate": "غرب غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما الخطة التي دبّرها إخوة يوسف للكذب على أبيهم؟ وهل انطلت عليه؟",
+      "options": [
+        "زعموا أن الذئب أكله، وأحضروا قميصه ملطخًا بدم كذب؛ فلم يصدقهم",
+        "زعموا أنه تاه في الطريق؛ فصدقهم",
+        "زعموا أنه بيع لقافلة؛ فلم يصدقهم",
+        "زعموا أنه عاد إلى البيت وحده؛ فصدقهم"
+      ],
+      "correctIndex": 0,
+      "explanation": "أخبروا أباهم أن الذئب أكل يوسف وأحضروا قميصه بدم كذب، فلم يصدقهم.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 70,
+        "original": "الثاني / أ / 2",
+        "answer_page": null,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "ما الخطة التي دبّرها إخوة يوسف للكذب على أبيهم؟ وهل انطلت عليه؟",
+        "answer_status": "حل مستنبط من النص؛ لا يتوفر مفتاح في التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_4",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "كيف صرف الله عز وجل عن يوسف عليه السلام السوء والفحشاء؟",
+      "options": [
+        "بإخراجه من الجب",
+        "بإظهار برهان ربه له ليصونه من الفاحشة",
+        "بإرسال السيارة إليه",
+        "بشهادة إخوته له"
+      ],
+      "correctIndex": 1,
+      "explanation": "تدخلت رعاية الله، فرأى يوسف برهان ربه الذي يصونه ويمنعه من الفاحشة.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 74,
+        "original": "الثاني / ب / 2",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "كيف صرف الله عز وجل عن يوسف عليه السلام السوء والفحشاء؟",
+        "answer_status": "مستند إلى حل التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_5",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما مرادف «المُخْلَصين» في قوله تعالى: ﴿إِنَّهُ مِنْ عِبَادِنَا الْمُخْلَصِينَ﴾؟",
+      "options": [
+        "المطهرين من كل شائبة",
+        "المعرضين عن الحق",
+        "المستغفرين من الذنب",
+        "المحتاجين إلى العون"
+      ],
+      "correctIndex": 0,
+      "explanation": "المطهرين من كل شائبة وفق الحل النموذجي ص 65.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 74,
+        "original": "الثاني / ب / 1 (الثانية)",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "ما مرادف «المُخْلَصين» في قوله تعالى: ﴿إِنَّهُ مِنْ عِبَادِنَا الْمُخْلَصِينَ﴾؟",
+        "answer_status": "مستند إلى حل التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_6",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "الحسد آفة اجتماعية؛ ما أثر هذه الظاهرة؟",
+      "options": [
+        "ينشر المحبة والتعاون",
+        "يقوي روابط الأسرة",
+        "ينشر الكراهية والكيد ويضعف تماسك المجتمع",
+        "يمنع الخلاف بين الناس"
+      ],
+      "correctIndex": 2,
+      "explanation": "الحسد ينشر الكره والكيد ويزيد الجريمة ويفكك المجتمع.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 75,
+        "original": "الثاني / ب / 5",
+        "answer_page": 65,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "الحسد آفة اجتماعية؛ ما أثر هذه الظاهرة؟",
+        "answer_status": "مستند إلى حل التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    },
+    {
+      "id": "ar2020_yusuf_extra_7",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما نوع اللام في قوله تعالى: ﴿لَتُنَبِّئَنَّهُمْ بِأَمْرِهِمْ هَٰذَا﴾؟",
+      "options": [
+        "لام الأمر",
+        "لام التعليل",
+        "لام جواب القسم",
+        "لام الجحود"
+      ],
+      "correctIndex": 2,
+      "explanation": "اللام واقعة في جواب قسم مقدر، كما أن الفعل مؤكد بنون التوكيد.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "اشتدي أزمة تنفرجي",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 53,
+        "original": "الثالث / أ / 3",
+        "answer_page": 59,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "original_prompt": "ما نوع اللام في قوله تعالى: ﴿لَتُنَبِّئَنَّهُمْ بِأَمْرِهِمْ هَٰذَا﴾؟",
+        "answer_status": "مستند إلى حل التجميع",
+        "status": "استخراج إضافي؛ يحتاج تدقيق مستقل",
+        "region": "غزة"
+      }
+    }
+  ]
+}
