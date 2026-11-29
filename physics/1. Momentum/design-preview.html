@@ -2691,6 +2691,65 @@ html[data-lesson=momentum][data-theme=dark] .points-chip{
  html[data-lesson=momentum][data-theme] #setupView .config-card::before{animation:none!important;}
 }
 </style>
+<style id="momentumPolishV9">
+/* V9: consistent navigation buttons, seamless art, accessible return home. */
+html[data-lesson=momentum][data-theme] #mainTopHeader{
+ background:linear-gradient(125deg,#0b2645,#06182d 70%)!important;
+}
+html[data-lesson=momentum][data-theme] #mainTopHeader::before{
+ background:var(--approved-football) left center/auto 100% no-repeat!important;
+ mask-image:linear-gradient(90deg,#000 0%,#000 26%,#000c 36%,transparent 65%)!important;
+}
+html[data-lesson=momentum][data-theme] #examHomeBtn{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:40px;padding:7px 11px;width:auto;
+ color:#e7f3ff!important;font-weight:800;font-size:.78rem;white-space:nowrap;
+ border:1px solid #578dc5!important;border-radius:11px;
+ background:linear-gradient(145deg,#13385f,#081d36)!important;
+ box-shadow:inset 0 1px 0 #8acaff30;
+}
+html[data-lesson=momentum][data-theme] #examHomeBtn:hover{border-color:#9ddaff!important;box-shadow:0 0 11px #5dbbff55;}
+html[data-lesson=momentum][data-theme] #examHomeBtn svg{width:17px;height:17px;flex:none;}
+html[data-lesson=momentum][data-theme] #mainTopHeader .header-controls{flex-wrap:wrap;justify-content:flex-end;}
+html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):not(:disabled){
+ color:#fff!important;border:1px solid #75c0ff!important;
+ background:radial-gradient(ellipse at 50% -20%,#93dcff88,transparent 60%),linear-gradient(145deg,#237af1,#1045c7 80%)!important;
+ box-shadow:inset 0 1px 1px #b7e5ff77,0 0 12px #3697ff40!important;
+ position:relative;overflow:hidden;isolation:isolate;
+}
+html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):not(:disabled)::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 15%,#89dcff44 16%,transparent 39%),linear-gradient(155deg,transparent 65%,#58b7ff55 66%,transparent 86%);
+}
+html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):not(:disabled)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 30%,#d8f7ff4d 49%,transparent 68%);
+ transform:translateX(-110%);animation:navButtonSweep 4.5s ease-in-out infinite;
+}
+html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):disabled{
+ background:var(--bg-input)!important;color:var(--text-muted)!important;border-color:var(--border-subtle)!important;box-shadow:none!important;opacity:.55;
+}
+html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):disabled::before,html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn):disabled::after{display:none!important;}
+@keyframes navButtonSweep{0%,25%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
+html[data-lesson=momentum][data-theme=dark] .lesson-question-heading{
+ background:radial-gradient(ellipse at 0% 40%,#297bc52b,transparent 62%),linear-gradient(155deg,transparent 10%,#5eacff12 11%,transparent 23%)!important;
+}
+html[data-lesson=momentum][data-theme=dark] #hudTimerDisplay:not(.danger){
+ background:linear-gradient(90deg,#071b32 15%,#071b32d9 40%,#071b3290 70%,#071b3230),var(--v8-clock) right center/auto 100% no-repeat,#071b32!important;
+}
+html[data-lesson=momentum][data-theme=dark] #flagAnchor #toggleFlagBtn:not(.active){
+ background:radial-gradient(ellipse at 0% 5%,#2a7ad045,transparent 53%),linear-gradient(140deg,#0d2948,#081a2e 55%,#102b46)!important;
+}
+html[data-lesson=momentum][data-theme=dark] .option-card:not(.selected){
+ background:radial-gradient(ellipse 110% 60% at 0% 115%,#2067b43b,transparent 72%),linear-gradient(160deg,#10263c,#0a1b2e 70%,#0b2038)!important;
+}
+@media(max-width:600px){
+ html[data-lesson=momentum][data-theme] #mainTopHeader .brand-cluster{padding-left:25%;}
+ html[data-lesson=momentum][data-theme] #mainTopHeader .header-controls{grid-column:1/-1;justify-self:start;gap:6px;}
+ html[data-lesson=momentum][data-theme] #examHomeBtn{padding-inline:8px;min-height:38px;}
+}
+@media(prefers-reduced-motion:reduce){html[data-lesson=momentum][data-theme] :is(#prevQuestionBtn,#nextQuestionBtn)::after{animation:none!important;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -2709,6 +2768,7 @@ html[data-lesson=momentum][data-theme=dark] .points-chip{
       </div>
 
       <div class="header-controls" id="themeSoundGroup">
+<button type="button" id="examHomeBtn" title="العودة إلى الصفحة الرئيسية للامتحان" aria-label="العودة إلى الصفحة الرئيسية للامتحان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>الرئيسية</span></button>
         <button type="button" class="icon-btn" id="themeToggleBtn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
           <span id="themeIcon">🌙</span>
         </button>
@@ -4990,5 +5050,34 @@ html[data-lesson=momentum][data-theme=dark] .points-chip{
     applyIndividualButtonLayouts();
   </script>
 <script src="../lesson-lab.js?v=20" defer></script>
+
+<script id="momentumPreviewControlsV9">
+document.addEventListener("DOMContentLoaded",function(){
+ const iconMarkup='<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="12" r="5.5"/><path d="M14 7.2c-2 2.8-2 6.8 0 9.6M11.2 10h10.6M11.2 14h10.6M2 8h7M1 12h7M3 16h6"/></g>';
+ function refreshIcons(){
+  document.querySelectorAll('#mainTopHeader .bolt-badge svg,.lesson-exam-strip .lesson-mini-icon,.lesson-question-heading .lesson-mini-icon,.lesson-result-motif').forEach(function(svg){
+   if(svg.dataset.momentumBall==='1')return;
+   svg.dataset.momentumBall='1';svg.setAttribute('viewBox','0 0 24 24');svg.innerHTML=iconMarkup;
+  });
+ }
+ refreshIcons();
+ const card=document.getElementById('questionCardContainer');
+ if(card)new MutationObserver(refreshIcons).observe(card,{childList:true,subtree:true});
+ document.getElementById('examHomeBtn').addEventListener('click',function(){
+  if(!examView.classList.contains('hidden')){
+   if(!window.confirm('هل تريد العودة إلى الصفحة الرئيسية؟ سيتم إنهاء هذه المحاولة دون حفظ الإجابات.'))return;
+   if(timerInterval)clearInterval(timerInterval);
+   timerInterval=null;session=null;
+   examView.classList.add('hidden');
+   resultsView.classList.add('hidden');
+   setupView.classList.remove('hidden');
+   applyIndividualButtonLayouts();
+  }else if(!resultsView.classList.contains('hidden')){
+   document.getElementById('retakeExamBtn').click();
+  }
+  scrollExamPageTop();
+ });
+});
+</script>
 </body>
 </html>
