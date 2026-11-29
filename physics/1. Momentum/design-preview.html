@@ -2779,6 +2779,9 @@ html[data-lesson=momentum][data-theme=light] #hudTimerDisplay:not(.danger){
 }
 @media(max-width:360px){html[data-lesson=momentum][data-theme] #hudTimerDisplay{gap:5px;padding-inline:5px!important;}}
 </style>
+<style id="examNavigationV11">
+html[data-lesson=momentum][data-theme] #examHomeBtn[hidden]{display:none!important;}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -2797,7 +2800,7 @@ html[data-lesson=momentum][data-theme=light] #hudTimerDisplay:not(.danger){
       </div>
 
       <div class="header-controls" id="themeSoundGroup">
-<button type="button" id="examHomeBtn" title="العودة إلى الصفحة الرئيسية للامتحان" aria-label="العودة إلى الصفحة الرئيسية للامتحان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>الرئيسية</span></button>
+<button type="button" id="examHomeBtn" hidden title="العودة إلى الصفحة الرئيسية للامتحان" aria-label="العودة إلى الصفحة الرئيسية للامتحان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>الرئيسية</span></button>
         <button type="button" class="icon-btn" id="themeToggleBtn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
           <span id="themeIcon">🌙</span>
         </button>
@@ -3591,7 +3594,8 @@ html[data-lesson=momentum][data-theme=light] #hudTimerDisplay:not(.danger){
       renderNavigator();
       renderCurrentQuestion();
       updateHudCounters();
-      scrollToQuestionNav();
+      scrollExamPageTop();
+      requestAnimationFrame(scrollExamPageTop);
     }
 
     function startTimerLoop() {
@@ -5108,9 +5112,14 @@ document.addEventListener("DOMContentLoaded",function(){
  refreshIcons();
  const card=document.getElementById('questionCardContainer');
  if(card)new MutationObserver(refreshIcons).observe(card,{childList:true,subtree:true});
- document.getElementById('examHomeBtn').addEventListener('click',function(){
+ const homeBtn=document.getElementById('examHomeBtn');
+ function syncHomeVisibility(){
+  homeBtn.hidden=examView.classList.contains('hidden');
+ }
+ syncHomeVisibility();
+ new MutationObserver(syncHomeVisibility).observe(examView,{attributes:true,attributeFilter:['class']});
+ homeBtn.addEventListener('click',function(){
   if(!examView.classList.contains('hidden')){
-   if(!window.confirm('هل تريد العودة إلى الصفحة الرئيسية؟ سيتم إنهاء هذه المحاولة دون حفظ الإجابات.'))return;
    if(timerInterval)clearInterval(timerInterval);
    timerInterval=null;session=null;
    examView.classList.add('hidden');
@@ -5120,7 +5129,9 @@ document.addEventListener("DOMContentLoaded",function(){
   }else if(!resultsView.classList.contains('hidden')){
    document.getElementById('retakeExamBtn').click();
   }
+  syncHomeVisibility();
   scrollExamPageTop();
+  requestAnimationFrame(scrollExamPageTop);
  });
 });
 </script>
