@@ -440,6 +440,9 @@ html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .option-card:not(.selected):hover{border-color:var(--nav-idle-border)}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] .progress-fill{background:linear-gradient(90deg,#367c58,#62b283);box-shadow:none}
 html[data-lesson]:is([data-lesson=momentum],[data-lesson=collision],[data-lesson=rotation])[data-theme] #hudAnsweredCounter{color:var(--nav-done-ink);background:var(--nav-done);border-color:var(--nav-done-border)}
+
+/* V17: copper and slate-blue rotation identity; V16 semantic question colors unchanged. */
+html[data-lesson][data-lesson=rotation][data-theme]{--lesson-a:#985a43;--lesson-b:#795345;--lesson-rgb:207,145,116;--lesson-ink:#edc5af;--lesson-edge:#cf967e;--lesson-second:#95b7d5;--lesson-light-ink:#854b36;--electric-action:linear-gradient(125deg,#985a43,#795345);--grad-brand:var(--electric-action);--cta-action:linear-gradient(125deg,#356c92,#31567a)}
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
@@ -481,6 +484,6 @@ head.append(n,label,miniIcon());card.prepend(head);
 if(card){stampQuestion();new MutationObserver(stampQuestion).observe(card,{childList:true});}
 const results=document.querySelector(".results-banner");if(results&&!results.querySelector(".lesson-result-caption")){
 const mark=miniIcon("lesson-result-motif");const caption=document.createElement("div");caption.className="lesson-result-caption";caption.textContent="تقرير الإنجاز · "+theme[1];results.prepend(mark,caption);}
-document.documentElement.dataset.visualVersion=["momentum","collision","rotation"].includes(theme[0])?"16":"10";
+document.documentElement.dataset.visualVersion=theme[0]==="rotation"?"17":["momentum","collision"].includes(theme[0])?"16":"10";
 
 })();
