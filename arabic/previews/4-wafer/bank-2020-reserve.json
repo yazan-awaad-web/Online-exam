@@ -1,0 +1,132 @@
+{
+  "lesson": "البحر الوافر",
+  "questions": [
+    {
+      "id": "ar2020_wafer_1",
+      "directorate": "شرق غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما اسم البحر الذي جاء عليه البيت الشعري:\nوكنتُ إذا سألتُ القلبَ يومًا    تولّى الدمعُ عن قلبي الجوابا",
+      "options": [
+        "الوافر",
+        "الطويل",
+        "البسيط",
+        "الخفيف"
+      ],
+      "correctIndex": 0,
+      "explanation": "البيت من البحر الوافر.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "البحر الوافر",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 41,
+        "original": "الأول / 15",
+        "answer_page": 45,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_wafer_2",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "إلى أيّ بحر شعري ينتمي البيت الآتي؟\nأيا أمَّ الأسيرِ سقاكِ غيثٌ    بكرهٍ منكِ ما لقيَ الأسيرُ",
+      "options": [
+        "الطويل",
+        "الوافر",
+        "البسيط",
+        "الخفيف"
+      ],
+      "correctIndex": 1,
+      "explanation": "البيت من البحر الوافر وفق الإجابة النموذجية.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "البحر الوافر",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 55,
+        "original": "الخامس / ج / 2",
+        "answer_page": 62,
+        "change": "تحويل جزء تحديد البحر من سؤال مقالي",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_wafer_3",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "املأ الفراغ بالكلمة المناسبة مما بين القوسين بما يستقيم مع المعنى والوزن العروضي:\nولي بين الضلوع دمٌ ولحمٌ    هما ........ الذي ثكل الشبابا",
+      "options": [
+        "الضعيفان",
+        "الواهي",
+        "الشقيين"
+      ],
+      "correctIndex": 1,
+      "explanation": "الواهي هي الكلمة المناسبة للوزن والمعنى. ورد البيت كاملًا في حل خان يونس ص 24.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "البحر الوافر",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 77,
+        "original": "الثامن / أ / 2",
+        "answer_page": null,
+        "change": "نقل سؤال اختيار من متعدد",
+        "answer_status": "حل مستند إلى البيت الوارد في التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_wafer_4",
+      "directorate": "خان يونس",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "إلى أي بحر ينتمي البيت الآتي؟\nولو خُلقت قلوبٌ من حديدٍ    لما حملت كما حمل العذابا",
+      "options": [
+        "الطويل",
+        "البسيط",
+        "الوافر",
+        "الخفيف"
+      ],
+      "correctIndex": 2,
+      "explanation": "البحر الوافر حسب الحل النموذجي.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "البحر الوافر",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 19,
+        "original": "الرابع / 3 / أ",
+        "answer_page": 24,
+        "change": "تحويل جزء تحديد البحر من سؤال مقالي",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    }
+  ]
+}
