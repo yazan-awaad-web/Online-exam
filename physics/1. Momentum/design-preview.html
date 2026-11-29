@@ -2456,6 +2456,97 @@ html[data-theme] .app-footer.v7-footer::before{
 }
 @media(prefers-reduced-motion:reduce){.momentum-scene::before,.momentum-scene::after{animation:none!important;}}
 </style>
+<style id="momentumFullBleedSetupV6">
+/* V6: Full-bleed approved artwork + animated setup panel.
+   Permanent design rule: preserve V7 signature typography, colors, animation,
+   illuminated underline, contact link, and approved blue-gold footer. */
+html[data-lesson=momentum][data-theme] #mainTopHeader {
+ background:linear-gradient(270deg,#06182df5 2%,#06182de0 39%,#06182d60 70%,#06182d15),var(--approved-football) center/cover no-repeat!important;
+}
+html[data-lesson=momentum][data-theme] #mainTopHeader::before {
+ background:var(--approved-football) left bottom/auto 100% no-repeat;
+ mask-image:linear-gradient(90deg,#000 0%,#000 23%,#000b 35%,transparent 58%);
+}
+html[data-lesson=momentum][data-theme] .hero-card {
+ position:relative!important;isolation:isolate;
+ background:
+ linear-gradient(180deg,#071a31e8 0%,#071a31bd 25%,#071a3140 48%,#071a31aa 75%,#071a31e8 100%),
+ var(--approved-car) center/cover no-repeat!important;
+ border-color:#426e9e!important;
+}
+html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene {
+ background:var(--approved-car) center/contain no-repeat!important;
+ mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 83%,transparent 100%);
+}
+html[data-lesson=momentum][data-theme] .hero-card .hero-h1 {
+ text-shadow:0 2px 12px #031124,0 1px 3px #031124;
+}
+html[data-lesson=momentum][data-theme] .hero-card .hero-desc {
+ text-shadow:0 2px 6px #031124,0 0 12px #031124;
+}
+html[data-lesson=momentum][data-theme] .hero-card .stat-box {
+ background:#081a32e0!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card {
+ position:relative!important;isolation:isolate;overflow:hidden;
+ border-color:#416995!important;
+ background:
+ radial-gradient(ellipse at 100% 0%,#2665b436,transparent 42%),
+ radial-gradient(ellipse at 0% 100%,#184e9442,transparent 42%),
+ linear-gradient(145deg,#112943,#0a1b32 62%,#102943)!important;
+ box-shadow:0 8px 25px -19px #398dff!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card::before {
+ content:"";position:absolute;top:0;left:0;right:0;height:2px!important;z-index:0;
+ background:linear-gradient(90deg,transparent 5%,#2563eb 25%,#8cddff 50%,#2563eb 75%,transparent 95%)!important;
+ background-size:180% 100%!important;
+ animation:setupEdgeShine 7s ease-in-out infinite;
+ pointer-events:none;box-shadow:0 0 9px #399bff66;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card::after {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+ linear-gradient(145deg,transparent 7%,#6198db15 7.3%,transparent 7.7%,transparent 12%,#6198db0e 12.2%,transparent 12.6%),
+ linear-gradient(325deg,transparent 6%,#6198db16 6.4%,transparent 6.8%,transparent 10%,#6198db10 10.3%,transparent 10.7%),
+ radial-gradient(ellipse 55% 35% at 90% 0%,#559efa1f,transparent 70%);
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card .section-heading {
+ position:relative;padding-bottom:12px;margin-bottom:16px;
+ color:#edf5ff!important;border-bottom:1px solid #739cd54a;
+ text-shadow:0 0 13px #5ba5fa44;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card .form-label {color:#d2def0!important;}
+html[data-lesson=momentum][data-theme] #setupView .config-card :is(.form-control,.legend-bar) {
+ background:#091a30e8!important;color:#edf5ff!important;border-color:#3b587d!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card .form-control::placeholder {color:#9bafca!important;}
+html[data-lesson=momentum][data-theme] #setupView .config-card .form-control:focus {
+ border-color:#72b7ff!important;box-shadow:0 0 0 3px #4095f329!important;
+}
+html[data-lesson=momentum][data-theme] #setupView .config-card #startExamBtn {
+ box-shadow:0 5px 18px #2563eb35,inset 0 1px 0 #c7e9ff35!important;
+}
+@keyframes setupEdgeShine {0%,100%{background-position:0% 50%;opacity:.7}50%{background-position:100% 50%;opacity:1}}
+@media(max-width:600px){
+ html[data-lesson=momentum][data-theme] .hero-card {
+ background:linear-gradient(180deg,#071a31ee 0%,#071a31b8 31%,#071a3155 52%,#071a31b8 74%,#071a31e8 100%),var(--approved-car) center/cover no-repeat!important;
+ }
+ html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene {
+ mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+ }
+ html[data-lesson=momentum][data-theme] #mainTopHeader::before{
+ background-size:auto 90%;mask-image:linear-gradient(90deg,#000 0%,#000 21%,#000c 35%,transparent 58%);
+ }
+}
+html[data-theme=light][data-lesson=momentum] #setupView .config-card {
+ background:radial-gradient(ellipse at 100% 0%,#c8dfff,transparent 45%),linear-gradient(145deg,#fff,#eaf2ff)!important;
+ border-color:#a9c4e7!important;
+}
+html[data-theme=light][data-lesson=momentum] #setupView .config-card :is(.section-heading,.form-label) {color:#173a67!important;text-shadow:none;}
+html[data-theme=light][data-lesson=momentum] #setupView .config-card :is(.form-control,.legend-bar) {background:#f8fbff!important;color:#193a61!important;border-color:#b9cde7!important;}
+html[data-theme=light][data-lesson=momentum] #setupView .config-card .form-control::placeholder {color:#667d9a!important;}
+@media(prefers-reduced-motion:reduce){html[data-lesson=momentum][data-theme] #setupView .config-card::before{animation:none!important;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
