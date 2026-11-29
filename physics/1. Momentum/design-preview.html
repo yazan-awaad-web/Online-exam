@@ -2273,15 +2273,102 @@ html[data-lesson=momentum][data-theme] .hero-card .stats-grid-3{margin-top:8px!i
 }
 </style>
 <style id="momentumSceneMotion">
-html[data-lesson=momentum][data-theme] .hero-card{background:linear-gradient(145deg,#102844,#081a30)!important;gap:10px 18px!important;min-height:0!important;}
-html[data-lesson=momentum][data-theme=dark] body{background:linear-gradient(rgba(5,14,29,.92),rgba(5,14,29,.98)),var(--momentum-photo) center top/100% auto no-repeat,#081322!important;}
-html[data-lesson=momentum][data-theme] .momentum-scene{position:relative!important;grid-column:2;grid-row:2/5;align-self:center;width:100%;aspect-ratio:420/145;margin:0;overflow:hidden;border-radius:10px;isolation:isolate;background:var(--momentum-photo) center/contain no-repeat;}
-.momentum-scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 25%,rgba(133,207,255,.17) 49%,transparent 70%);transform:translateX(-110%);animation:momentumLightSweep 5s ease-in-out infinite;}
-.momentum-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 90% 18%,rgba(153,220,255,.22),transparent 35%);animation:momentumGlow 4s ease-in-out infinite;}
-@keyframes momentumLightSweep{0%,15%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
-@keyframes momentumGlow{0%,100%{opacity:.2}50%{opacity:.85}}
-@media(max-width:600px){html[data-lesson=momentum][data-theme] .hero-card .hero-h1{margin:0!important;}html[data-lesson=momentum][data-theme] .momentum-scene{flex:none;max-width:100%;margin:0 auto;}}
+/* Full-card photograph, with a contained sharp scene and soft extended edges. */
+html[data-lesson=momentum][data-theme] .hero-card {
+  position:relative!important;isolation:isolate;overflow:hidden!important;
+  background:#091b32!important;color:#f4f8ff!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px 18px!important;min-height:0!important;
+}
+html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;aspect-ratio:auto!important;
+  max-width:none!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:inherit!important;overflow:hidden!important;z-index:0!important;
+  background:linear-gradient(270deg,#081a31 3%,#081a31ba 43%,#081a312e 76%),var(--momentum-photo) center/cover no-repeat!important;
+  pointer-events:none;isolation:isolate;
+}
+html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--momentum-photo) left center/54% auto no-repeat;
+  mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 57%);
+  animation:none;transform:none;
+}
+html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 7% 30%,#9bd9ff32,transparent 38%);
+  animation:momentumGlow 4s ease-in-out infinite;
+}
+html[data-lesson=momentum][data-theme] .hero-card > :not(.lesson-motif):not(.momentum-scene){
+  z-index:2!important;position:relative;
+}
+html[data-lesson=momentum][data-theme] .hero-card .hero-desc{
+  color:#d5e3f5!important;text-shadow:0 1px 5px #061021;
+}
+html[data-lesson=momentum][data-theme] .hero-card .stat-box{
+  background:#081a32e8!important;border-color:#42638c!important;
+}
+@media(max-width:600px){
+  html[data-lesson=momentum][data-theme] .hero-card{display:flex!important;flex-direction:column;align-items:stretch;gap:12px!important;padding:17px!important;}
+  html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene{
+    background:linear-gradient(180deg,#091b32 0%,#091b32e8 24%,#091b3255 46%,#091b32cc 72%,#091b32 100%),var(--momentum-photo) center/cover no-repeat!important;
+  }
+  html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene::before{
+    background:var(--momentum-photo) center 50%/100% auto no-repeat;
+    mask-image:linear-gradient(180deg,transparent 0%,transparent 29%,#000 44%,#000 57%,transparent 72%,transparent 100%);
+  }
+  html[data-lesson=momentum][data-theme] .hero-card > .momentum-scene::after{
+    background:radial-gradient(ellipse at 85% 48%,#b0e1ff27,transparent 35%);
+  }
+  html[data-lesson=momentum][data-theme] .hero-card .hero-h1{
+    margin:0 0 clamp(118px,35vw,205px)!important;
+  }
+  html[data-lesson=momentum][data-theme] .hero-card .hero-desc{margin:0!important;}
+}
 @media(prefers-reduced-motion:reduce){.momentum-scene::before,.momentum-scene::after{animation:none!important;}}
+</style>
+<style id="universalSignatureBackground">
+/* Subject-independent platform signature: midnight blue and champagne gold. */
+html[data-theme] .app-footer.v7-footer,html[data-lesson][data-theme] .app-footer.v7-footer{
+  position:relative!important;isolation:isolate;overflow:hidden;
+  padding:29px 18px 32px!important;
+  color:#e4edfc!important;
+  background:
+    radial-gradient(ellipse at 0% 8%,#2866b347,transparent 48%),
+    radial-gradient(ellipse at 100% 100%,#ac895b28,transparent 48%),
+    linear-gradient(135deg,#11233f 0%,#09192e 52%,#10233a 100%)!important;
+  border:1px solid #5476a2!important;
+  box-shadow:0 12px 28px -17px #0009,inset 0 1px 0 #bbd8ff33!important;
+}
+html[data-theme] .app-footer.v7-footer::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 8% 23%,#dce9ff 0 1px,transparent 1.8px),
+    radial-gradient(circle at 17% 77%,#d4e8ff 0 1px,transparent 1.9px),
+    radial-gradient(circle at 88% 20%,#dce9ff 0 1px,transparent 2px),
+    radial-gradient(circle at 95% 72%,#f4d9a0 0 1px,transparent 2px),
+    repeating-linear-gradient(128deg,transparent 0 30px,#9bc7ff0d 31px,transparent 32px 64px);
+}
+html[data-theme] .app-footer.v7-footer::after{
+  content:"";position:absolute;top:0;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,#65b1fc,#ffe2aa,#65b1fc,transparent);
+  pointer-events:none;box-shadow:0 0 12px #83c5ff66;
+}
+html[data-theme] .app-footer.v7-footer .v7-footer-sub{color:#e5edf9!important;font-weight:800;}
+html[data-theme] .app-footer.v7-footer .v7-footer-contact{color:#c7d5e9!important;}
+html[data-theme] .app-footer.v7-footer .v7-footer-line{
+  height:1px!important;background:linear-gradient(90deg,transparent,#94b8e6,#e9d2a0,#94b8e6,transparent)!important;
+}
+html[data-theme] .app-footer.v7-footer .v7-footer-sig-link{color:#b9d7ff!important;}
+html[data-theme] .app-footer.v7-footer .v7-sig-letter{
+  color:#c7e2ff;animation-name:v7-letterLight!important;
+}
+html[data-theme] .app-footer.v7-footer .v7-footer-sig::after{
+  background:linear-gradient(90deg,#9accff,#f3f7ff,#ffe1a3,#f3f7ff,#9accff)!important;background-size:200% 100%!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme] .app-footer.v7-footer *,html[data-theme] .app-footer.v7-footer *::after{animation:none!important;}
+}
 </style>
 </head>
 <body>
