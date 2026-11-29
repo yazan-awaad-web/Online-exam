@@ -1,0 +1,101 @@
+{
+  "lesson": "رسالة إلى صديق قديم",
+  "questions": [
+    {
+      "id": "ar2020_friend_extra_1",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما مرادف كلمة «يناغي» في قول الشاعر: «أنا جذر يناغي عمق هذي الأرض»؟",
+      "options": [
+        "يعاند",
+        "يعاتب",
+        "يلاطف",
+        "يفارق"
+      ],
+      "correctIndex": 2,
+      "explanation": "يناغي: يلاطف ويلاعب، وفق الحل النموذجي.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "رسالة إلى صديق قديم",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 76,
+        "original": "السادس / أ / 1",
+        "answer_page": 66,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_friend_extra_2",
+      "directorate": "شمال غزة",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "بم اتهم الصديق وطنه القديم (فلسطين)؟",
+      "options": [
+        "بفقدان الهوية",
+        "بالبطء والتأخر",
+        "بوفرة فرص العمل",
+        "بانقطاع الصلة بالماضي"
+      ],
+      "correctIndex": 1,
+      "explanation": "اتهمه بأنه يتصف بالبطء والتأخر، وفق الحل النموذجي.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "رسالة إلى صديق قديم",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 76,
+        "original": "السادس / أ / 3",
+        "answer_page": 66,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    },
+    {
+      "id": "ar2020_friend_extra_3",
+      "directorate": "رفح",
+      "year": "2020",
+      "type": "mcq",
+      "basePoints": 1,
+      "prompt": "ما نوع المحسن البديعي في قول الشاعر: «إن ردّوا وإن سألوا»؟",
+      "options": [
+        "جناس تام",
+        "سجع",
+        "مقابلة",
+        "طباق"
+      ],
+      "correctIndex": 3,
+      "explanation": "ذكر الحل النموذجي أنه طباق.",
+      "fixedMarks": {
+        "totalPoints": 1,
+        "partPoints": []
+      },
+      "source": {
+        "lesson": "رسالة إلى صديق قديم",
+        "file": "1) تجميعة امتحانات العربي لعام 2020",
+        "url": "https://drive.google.com/file/d/1N0WouKQAbf06SXtggLIb_pVlgKz28_Mh/view?usp=drivesdk",
+        "page": 53,
+        "original": "الرابع / ب / 1 (المحسن البديعي)",
+        "answer_page": 61,
+        "change": "تحويل سؤال مقالي إلى اختيار من متعدد",
+        "answer_status": "حل مستند إلى التجميع",
+        "region": "غزة",
+        "status": "مرشح للتدقيق المستقل"
+      }
+    }
+  ]
+}
