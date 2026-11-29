@@ -158,6 +158,34 @@ html[data-lesson] .shine-btn::after{opacity:.13}
 html[data-lesson=current]{--lesson-a:#626b3f;--lesson-b:#4f6046;--lesson-rgb:163,178,117;--lesson-ink:#d6dfb5;--lesson-light-ink:#4c602f;--lesson-edge:#b9cb89;--lesson-second:#82966b;--lesson-light:#f2f5ec;--lesson-light-card:#fcfdf9}
 html[data-lesson=dc]{--lesson-a:#65658e;--lesson-b:#4d587a;--lesson-rgb:164,164,207;--lesson-ink:#d9dcf3;--lesson-light-ink:#555c89;--lesson-edge:#b8bde3;--lesson-second:#828cab;--lesson-light:#f1f2fa;--lesson-light-card:#fcfcff}
 
+
+/* V6 — electric chapters: vivid single-hue identities, scoped to lessons 4 and 5. */
+html[data-lesson=current]{--lesson-a:#087f65;--lesson-b:#106b59;--lesson-rgb:45,212,157;--lesson-ink:#8af2cd;--lesson-edge:#49dcb0;--lesson-second:#168c78;--lesson-light-ink:#07664e;--lesson-light:#e9f8f1;--lesson-light-card:#f7fffa;--electric-bg:#071d1a;--electric-card:#102d26;--electric-input:#0a211d;--electric-hover:#174036}
+html[data-lesson=dc]{--lesson-a:#6c46b7;--lesson-b:#5742a2;--lesson-rgb:167,139,250;--lesson-ink:#e0caff;--lesson-edge:#b99aff;--lesson-second:#8260ce;--lesson-light-ink:#643ba4;--lesson-light:#f1eafa;--lesson-light-card:#fdfaff;--electric-bg:#171026;--electric-card:#291e3c;--electric-input:#1b142c;--electric-hover:#35264d}
+html:is([data-lesson=current],[data-lesson=dc])[data-theme=dark]{--bg-primary:var(--electric-bg);--bg-secondary:var(--electric-input);--bg-card:var(--electric-card);--bg-input:var(--electric-input);--bg-card-hover:var(--electric-hover);--border-subtle:rgba(var(--lesson-rgb),.20);--text-primary:#f4f6f9;--text-secondary:#b9c5cd}
+html:is([data-lesson=current],[data-lesson=dc])[data-theme=light]{--bg-primary:var(--lesson-light);--bg-card:var(--lesson-light-card);--bg-card-hover:var(--lesson-light);--border-subtle:rgba(var(--lesson-rgb),.36)}
+html:is([data-lesson=current],[data-lesson=dc]) body{background-image:radial-gradient(ellipse 100% 55% at 0% 0%,rgba(var(--lesson-rgb),.14),transparent 70%),radial-gradient(ellipse 85% 45% at 100% 40%,rgba(var(--lesson-rgb),.055),transparent 78%)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.top-header,.hero-card,.exam-hud,.question-card,.results-card){border-color:rgba(var(--lesson-rgb),.34);background:linear-gradient(125deg,rgba(var(--lesson-rgb),.09),transparent 68%),var(--bg-card)}
+html:is([data-lesson=current],[data-lesson=dc]) .top-header{border-top:3px solid var(--lesson-edge)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.hero-card,.question-card,.results-card)::before{height:3px;background:linear-gradient(90deg,transparent,var(--lesson-a),var(--lesson-edge))}
+html:is([data-lesson=current],[data-lesson=dc]) .hero-card{background:radial-gradient(ellipse 90% 110% at 0% 0%,rgba(var(--lesson-rgb),.22),transparent 72%),var(--bg-card)}
+html:is([data-lesson=current],[data-lesson=dc]) .hero-card .lesson-motif{opacity:.24}
+html:is([data-lesson=current],[data-lesson=dc]) .hero-h1{color:var(--lesson-tone)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.hero-pills-row .pill-tag,#heroBadgeTag,#heroSubBadgeTag){background:rgba(var(--lesson-rgb),.13);border-color:rgba(var(--lesson-rgb),.43)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.stat-box,.hud-pill,.hud-pill.answered-colored,.hud-pill.streak,#hudQuestionCounter,.timer-pill:not(.danger)){background:linear-gradient(135deg,rgba(var(--lesson-rgb),.10),transparent),var(--bg-input);border-color:rgba(var(--lesson-rgb),.32);color:var(--lesson-tone)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.config-card,.nav-card){border-color:rgba(var(--lesson-rgb),.30)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.lesson-exam-strip,.lesson-question-heading){border-bottom-color:rgba(var(--lesson-rgb),.30)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.btn-primary-grad,.btn-next-emerald,.btn-submit-exam,.btn-submit-exam:hover){background:var(--grad-brand);border-color:rgba(var(--lesson-rgb),.63);box-shadow:0 5px 18px -8px rgba(var(--lesson-rgb),.5)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.tool-btn.formulas-btn,.tool-btn.formulas-btn:hover){background:rgba(var(--lesson-rgb),.13);border-color:rgba(var(--lesson-rgb),.46)}
+html:is([data-lesson=current],[data-lesson=dc]) .progress-fill{background:linear-gradient(90deg,var(--lesson-a),var(--lesson-edge))}
+html:is([data-lesson=current],[data-lesson=dc]) .nav-q-btn.current:not(.answered):not(.flagged){background:rgba(var(--lesson-rgb),.17);border-color:var(--lesson-edge)}
+html:is([data-lesson=current],[data-lesson=dc]) .option-card:not(.selected){border-color:rgba(var(--lesson-rgb),.24)}
+html:is([data-lesson=current],[data-lesson=dc]) .option-card.selected{background:rgba(var(--lesson-rgb),.16);border-color:var(--lesson-edge)}
+html:is([data-lesson=current],[data-lesson=dc]) :is(.points-chip,.part-pts-tag){background:rgba(var(--lesson-rgb),.15)}
+html:is([data-lesson=current],[data-lesson=dc]) .results-banner{background:radial-gradient(ellipse 90% 100% at 0% 0%,rgba(var(--lesson-rgb),.15),transparent),var(--bg-input);border-color:rgba(var(--lesson-rgb),.34)}
+html:is([data-lesson=current],[data-lesson=dc]) .explanation-box{background:rgba(var(--lesson-rgb),.10)}
+html:is([data-lesson=current],[data-lesson=dc])[data-theme=light] :is(.nav-q-btn.current:not(.answered):not(.flagged),.option-card.selected){border-color:var(--lesson-a)}
+
 `;
 document.head.append(style);
 const hero=document.querySelector(".hero-card");
