@@ -3178,6 +3178,39 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
 @keyframes physicsFinishAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){html[data-lesson][data-theme] #submitModal.open .modal-panel{animation:none!important;}}
 </style>
+<style id="review-solution-v25">
+#resultsView .review-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+#resultsView .review-comparison>div{min-width:0;padding:10px 12px;border:1px solid #355879;border-radius:10px;background:#071a30a0;overflow-wrap:anywhere;}
+#resultsView .review-comparison>div:last-child{border-color:#428c70;background:#082c2680;}
+#resultsView .review-comparison-label{display:block;font-size:.76rem;font-weight:700;color:#b9cee4;margin-bottom:4px;}
+#resultsView .review-item .explanation-box{padding:0 14px 12px!important;border:1px solid #477eaa!important;border-inline-start:3px solid #63c9ff!important;overflow:hidden;}
+#resultsView .solution-title{display:flex;align-items:center;gap:8px;padding:12px 0 10px;border-bottom:1px solid #477eaa;color:#8fddff;font-size:.94rem;}
+#resultsView .review-item .review-solution-text{margin-top:8px;}
+#resultsView .review-item .review-solution-line{font-size:.9rem;line-height:1.85;padding:4px 2px;overflow-wrap:anywhere;}
+#resultsView .review-item .review-solution-line[dir=ltr]{text-align:left;}
+#resultsView .review-item .solution-heading{font-weight:800;color:#b2e3ff;border-bottom:1px solid #477eaa;padding:8px 3px 4px;margin-top:7px;}
+#resultsView .review-item .solution-result{background:#0a3840;border:1px solid #408f95;border-radius:8px;padding:7px 10px;margin:5px 0 10px;color:#b8f3ec;font-weight:800;}
+#resultsView .review-item .solution-note{color:#f7d999;font-size:.82rem;border-inline-start:2px solid #c9a458;padding-inline-start:8px;margin:5px 0;}
+@media(max-width:520px){#resultsView .review-comparison{grid-template-columns:1fr;}#resultsView .review-item .explanation-box{padding:0 10px 10px!important;} }
+</style>
+<style id="worked-solution-v26">
+#resultsView .v26-equation{padding:5px 4px!important;min-width:0;}
+#resultsView .v26-math{display:flex;display:block;direction:ltr;unicode-bidi:isolate;text-align:left;line-height:2.15;font-family:"Cambria Math","Times New Roman",serif;font-size:1.13rem;color:#f2f7ff;overflow-x:auto;overflow-y:hidden;padding:5px 2px;white-space:nowrap;font-variant-numeric:lining-nums;}
+#resultsView .v26-frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .16em;white-space:nowrap;min-width:.75em;}
+#resultsView .v26-frac>span:first-child{border-bottom:1.5px solid currentColor;padding:.13em .25em .18em;}
+#resultsView .v26-frac>span:last-child{padding:.18em .25em .1em;}
+#resultsView .v26-frac .v26-frac{font-size:.86em;margin:.02em .1em;}
+#resultsView .v26-cancel{display:inline-block;position:relative;padding:0 .04em;}
+#resultsView .v26-cancel::after{content:"";position:absolute;left:-.04em;right:-.04em;top:50%;height:1.8px;background:#ff5267;transform:rotate(-29deg);border-radius:2px;pointer-events:none;}
+#resultsView .v26-math sub,#resultsView .v26-math sup{font-size:.7em;line-height:0;}
+#resultsView .v26-parenthesis{font-size:1.4em;vertical-align:middle;}
+#resultsView .v26-root{display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.2;}
+#resultsView .v26-root>span:first-child{align-self:center;font-size:1.4em;}
+#resultsView .v26-root>span:last-child{border-top:1px solid;padding:.12em .08em 0;}
+#resultsView .v26-result-label{display:block;direction:rtl;text-align:right;color:#aeece1;font-size:.78rem;padding:5px 7px 0;}
+#resultsView .solution-result .v26-math{color:#b8f3ec;font-weight:700;padding:4px 8px;}
+@media(max-width:480px){#resultsView .v26-math{font-size:1.06rem;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -3601,7 +3634,7 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
   <script>
     const EXPORT_BASE_HTML = document.documentElement.outerHTML;
     /* Fixed 15 Tawjihi Palestine Physics Questions Bank (MCQ + Multi-Part Essay) */
-    const INITIAL_QUESTIONS = [{"id":"rot_01","directorate":"أريحا","year":"2025","type":"mcq","basePoints":2,"prompt":"أثرت قوة مماسية مقدارها (40 N) على حافة قرص نصف قطره (20 cm)، إذا علمت أن التسارع الزاوي للقرص يساوي (0.32 rad/s²) ما القصور الدوراني له بوحدة (kg.m²):","explanation":"I = Fr/α = 40×0.2/0.32 = 25 kg·m².","options":["250","25","2.5","0.25"],"correctIndex":1},{"id":"rot_05","directorate":"القدس الشريف","year":"2025","type":"mcq","basePoints":2,"prompt":"كرة مصمتة كتلتها (M) ونصف قطرها (R) تدور حول أحد أقطارها بسرعة زاوية (ω)، ما قيمة السرعة الزاوية لقشرة كروية لها نفس الكتلة ونفس نصف القطر ونفس الزخم الزاوي عندما تدور حول أحد أقطارها؟ (القصور الدوراني للكرة: I=2/5 MR²، القصور الدوراني للقشرة الكروية: I=2/3 MR²).","explanation":"I الكرة=2MR²/5، I القشرة=2MR²/3؛ من L=Iω نحصل على 3ω/5.","options":["5ω/3","ω","2ω/3","3ω/5"],"correctIndex":3},{"id":"rot_07","directorate":"القدس الشريف","year":"2025","type":"mcq","basePoints":2,"prompt":"جسمان كرويان كتلة الأول ضعفي كتلة الثاني، وقطر الثاني أربعة أضعاف قطر الأول. إذا كانت الطاقة الحركية الدورانية للجسم الأول نصف طاقة الجسم الثاني، فكم يساوي الزخم الزاوي للجسم الأول؟ [بافتراض تماثل توزيع الكتلة النسبي للجسمين.]","explanation":"I₁/I₂=2/16=1/8؛ K₁/K₂=1/2؛ من L=√(2IK) تكون L₁/L₂=√(1/16)=1/4.","options":["ربع الزخم الزاوي للجسم الثاني.","نصف الزخم الزاوي للجسم الثاني.","أربعة أضعاف الزخم الزاوي للجسم الثاني.","ضعفي الزخم الزاوي للجسم الثاني."],"correctIndex":0},{"id":"rot_10","directorate":"بيت لحم","year":"2025","type":"mcq","basePoints":2,"prompt":"علل: ازدياد السرعة الزاوية لراقص على الجليد عندما يضم يديه إلى صدره.","explanation":"عند ضم اليدين يقل القصور الدوراني فتزداد السرعة الزاوية لثبات الزخم الزاوي.","options":["يصبح الزخم الزاوي صفراً","يقل القصور الدوراني مع ثبات الزخم الزاوي","يزداد القصور الدوراني مع ثبات الزخم الزاوي","تزداد كتلة الراقص"],"correctIndex":1},{"id":"rot_14","directorate":"بيرزيت","year":"2025","type":"mcq","basePoints":2,"prompt":"ثلاثة أجسام نقطية كتلة كل منها (4 kg) موضوعة على رؤوس مثلث متساوي الأضلاع طول ضلعه (20 cm)، ما القصور الدوراني بالنسبة لمحور عمودي على مستواه وعند منتصف أحد الأضلاع بوحدة (kg.m²):","explanation":"I=4(0.1²+0.1²+0.03)=0.2 kg·m².","options":["1.4","0.56","0.2","2.4"],"correctIndex":2},{"id":"rot_20","directorate":"جنوب الخليل","year":"2025","type":"mcq","basePoints":2,"prompt":"أسطوانة وقرص مصمتان لهما نفس الكتلة (m) ويدوران بالسرعة الزاوية نفسها حول محور الأسطوانة الطولي XY كما هو مبين في الشكل، إذا كانت الطاقة الحركية الدورانية للقرص مثلي الطاقة الحركية الدورانية للأسطوانة فما النسبة بين نصفي قطريهما (r/R) علماً بأن I الأسطوانة=1/2 mr²، I القرص=1/2 mR²؟","explanation":"K∝R² عند ثبات M وω؛ r/R=1/√2.","options":["1/2","1","√2","1/√2"],"correctIndex":3,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE1MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxwYXRoIGQ9Ik01MCA0MkgxNzhWMTA4SDUwUTMwIDc1IDUwIDQyIiBmaWxsPSIjZTZlZWYwIiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIxNzgiIGN5PSI3NSIgcng9IjEzIiByeT0iMzMiIGZpbGw9IiNlNmVlZjAiIHN0cm9rZT0iIzI2Mzc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwOSIgY3k9Ijc1IiByeD0iMTIiIHJ5PSI0NyIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTYiIHkxPSI3NSIgeDI9IjI3OSIgeTI9Ijc1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjE2IiB5PSI2NCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+WDwvdGV4dD48dGV4dCB4PSIyNzkiIHk9IjY0IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5ZPC90ZXh0Pjx0ZXh0IHg9IjE3MyIgeT0iNjEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPnI8L3RleHQ+PHRleHQgeD0iMjExIiB5PSI1MCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+UjwvdGV4dD48L3N2Zz4="},{"id":"rot_24","directorate":"جنوب نابلس","year":"2025","type":"mcq","basePoints":2,"prompt":"يدور قرص حول محور ثابت كما في الشكل المجاور، إذا كان التسارع الزاوي عند النقطة (A) التي تبعد (30 cm) عن مركز القرص (15 rad/s²)، ما مقدار التسارع الزاوي عند النقطة (B) التي تبعد (20 cm) عن مركز القرص؟","explanation":"كل نقاط الجسم الصلب لها التسارع الزاوي نفسه: 15 rad/s².","options":["30 rad/s²","15 rad/s²","20 rad/s²","10 rad/s²"],"correctIndex":1,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMTYwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxlbGxpcHNlIGN4PSIxMjAiIGN5PSI4MCIgcng9IjM1IiByeT0iNjIiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAxMjAgODApIiBmaWxsPSIjYWViZGM4IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyNSIgeTE9IjEzMCIgeDI9IjIyMSIgeTI9IjM1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGNpcmNsZSBjeD0iMTA2IiBjeT0iNTUiIHI9IjMiIGZpbGw9IiMyNjM3NDciIHN0cm9rZT0iIzI5NDI1MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNzMiIHI9IjMiIGZpbGw9IiMyNjM3NDciIHN0cm9rZT0iIzI5NDI1MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTMiIHk9IjU1IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5BPC90ZXh0Pjx0ZXh0IHg9IjEwMiIgeT0iODAiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPkI8L3RleHQ+PHRleHQgeD0iMjAyIiB5PSIyOSIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+2YXYrdmI2LEg2KfZhNiv2YjYsdin2YY8L3RleHQ+PHBhdGggZD0iTTI5IDEzNyBRMTYgMTE3IDI4IDEwOSBRNDAgMTA4IDQ2IDEyNSIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48L3N2Zz4="},{"id":"rot_39","directorate":"شمال الخليل","year":"2025","type":"mcq","basePoints":2,"prompt":"يمثل الشكل المجاور جسمين نقطيين مثبتين على سلك رفيع مهمل الكتلة، إذا كان القصور الدوراني للنظام عندما يكون محور الدوران في النقطة (a) يساوي (I) فما قيمة القصور الدوراني إذا كان محور الدوران في النقطة (b)؟","explanation":"I_a=2mr²، I_b=10mr²؛ I_b=5I.","options":["4I","3I","2I","5I"],"correctIndex":3,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjExMCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxsaW5lIHgxPSIyNSIgeTE9IjYwIiB4Mj0iMzAwIiB5Mj0iNjAiIHN0cm9rZT0iIzI2Mzc0NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjYwIiByPSIzIiBmaWxsPSIjMjYzNzQ3IiBzdHJva2U9IiMyOTQyNTMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjExNyIgY3k9IjYwIiByPSIxOCIgZmlsbD0iI2Q3ZThlYiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxMTciIHk9IjY1IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5tPC90ZXh0PjxjaXJjbGUgY3g9IjIwOSIgY3k9IjYwIiByPSIzIiBmaWxsPSIjMjYzNzQ3IiBzdHJva2U9IiMyOTQyNTMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMwMSIgY3k9IjYwIiByPSIxOCIgZmlsbD0iI2Q3ZThlYiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzMDEiIHk9IjY1IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5tPC90ZXh0Pjx0ZXh0IHg9IjI1IiB5PSI4NCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+YjwvdGV4dD48dGV4dCB4PSIyMDkiIHk9Ijg0IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5hPC90ZXh0Pjx0ZXh0IHg9IjcxIiB5PSI0NyIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+cjwvdGV4dD48dGV4dCB4PSIxNjMiIHk9IjQ3IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5yPC90ZXh0Pjx0ZXh0IHg9IjI1NSIgeT0iNDciIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPnI8L3RleHQ+PC9zdmc+"},{"id":"rot_43","directorate":"ضواحي القدس","year":"2025","type":"mcq","basePoints":2,"prompt":"يدور قرص قصوره الدوراني (I) بسرعة زاوية (4ω)، يلتصق به إطار آخر قصوره (3I) فتتحرك المجموعة بسرعة زاوية (ω/4)، ما السرعة الزاوية للقرص الثاني قبل التصاقه؟ [اتجاه دوران المجموعة هو اتجاه دوران القرص الأول.]","explanation":"4Iω+3Iω₂=4I(ω/4)؛ ω₂=−ω.","options":["ω/3 مع اتجاه حركة الأول","3ω عكس اتجاه حركة الأول","ω عكس اتجاه حركة الأول","ω مع اتجاه حركة الأول"],"correctIndex":2},{"id":"rot_48","directorate":"طوباس","year":"2025","type":"mcq","basePoints":2,"prompt":"ماذا يمثل المقدار mr²(ωf − ωi)/Δt في حركة جسم في مسار دائري نصف قطره r تحت تأثير قوة مماسية وحيدة؟","explanation":"I = mr²\nα_avg = (ω_f − ω_i)/Δt\nτ_avg = Iα_avg\nإذن المقدار يمثل متوسط عزم القوة المماسية. [حُذفت كلمة «منتظم» في التكييف الإلكتروني لتجنب التعارض مع تغيّر السرعة الزاوية.]","options":["عزم القوة المماسية","القوة المماسية","التسارع الزاوي للجسم","عزم القوة المركزية"],"correctIndex":0},{"id":"rot_51","directorate":"طولكرم","year":"2025","type":"mcq","basePoints":2,"prompt":"جسمان (A,B) إذا كان الزخم الزاوي للجسم (A) مثلي الزخم الزاوي للجسم (B) والقصور الدوراني للجسم (A) يساوي أربعة أمثال القصور الدوراني للجسم (B)، فإن:","explanation":"K=L²/(2I)؛ K_A=K_B.","options":["K_A=K_B/2","K_A=K_B/4","K_A=K_B","K_A=4K_B"],"correctIndex":2},{"id":"rot_53","directorate":"قباطية","year":"2024","type":"mcq","basePoints":2,"prompt":"وضح المقصود بالعزم.","explanation":"حاصل الضرب الاتجاهي لمتجه الموضع في القوة؛ مقدار العزم Fr sinθ.","options":["حاصل الضرب الاتجاهي لمتجه الموضع في القوة","حاصل ضرب القصور في السرعة الزاوية","معدل تغير الإزاحة الزاوية","حاصل ضرب الكتلة في السرعة"],"correctIndex":0},{"id":"rot_49","directorate":"طولكرم","year":"2025","type":"mcq","basePoints":2,"prompt":"قرصان، القصور الدوراني للأول (0.3 kg.m²) ويدور بمعدل (12 rev/s) حول محور عمودي على مركزه والقصور الدوراني للثاني (0.1 kg.m²) يدور حول نفس المحور دورة كاملة خلال (0.5 s) بعكس اتجاه دوران الأول إذا التحم القرصان، كم تكون السرعة المشتركة لهما بعد الالتحام بوحدة (rad/s)؟","explanation":"ω_f=(0.3×24π−0.1×4π)/0.4=17π rad/s.","options":["8π","10π","17π","19π"],"correctIndex":2},{"id":"rot_09","directorate":"بيت لحم","year":"2025","type":"essay","basePoints":4,"prompt":"قرص دائري كتلته (10 kg) ونصف قطره (20 cm) بدأ حركته من السكون تحت تأثير قوتين (F₁,F₂) إذا دار القرص بسرعة زاوية مقدارها (300 rev/min) خلال ثانيتين من بدء حركته، (اعتبر I=1/2 mr²) احسب:","explanation":"I=0.2، ω=10π، α=5π، τ=Iα=π؛ F₁=5π−10≈5.71 N؛ K=Iω²/2=10π²≈98.7 J.","parts":[{"id":"p1","label":"1- مقدار القوة (F₁)؟","answer":5.707963267948966,"unit":"N","tolerance":0.0684955592153876,"points":2},{"id":"p2","label":"2- الطاقة الحركية للقرص بعد مرور ثانيتين؟","answer":98.69604401089357,"unit":"J","tolerance":1.184352528130723,"points":2}],"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzAgMTkwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjE5MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxjaXJjbGUgY3g9IjEzNSIgY3k9Ijk1IiByPSI2MCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxMzUiIGN5PSI5NSIgcj0iMyIgZmlsbD0iIzI2Mzc0NyIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTM1IiB5MT0iMzUiIHgyPSIzMyIgeTI9IjM1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjx0ZXh0IHg9IjU0IiB5PSI1NiIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+RuKCgiA9IDEwIE48L3RleHQ+PGxpbmUgeDE9IjEzNSIgeTE9IjE1NSIgeDI9IjIzNSIgeTI9IjE1NSIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSIyMzkiIHk9IjE0NSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+RuKCgTwvdGV4dD48L3N2Zz4="},{"id":"rot_27","directorate":"جنين","year":"2025","type":"essay","basePoints":4,"prompt":"قرص كتلته (M) ونصف قطره (R) تقف حشرة كتلتها (m) عند حافة القرص الذي يدور حول محور عمودي عليه يمر في مركزه وبسرعة (5/π rev/s) إذا تحركت الحشرة نحو مركز القرص وتوقفت عنده احسب: علماً بأن (M=4m)، (I للقرص=1/2 MR²).","explanation":"ωᵢ=10 rad/s؛ بحفظ الزخم ω_f=15 rad/s؛ Kᵢ/K_f=2/3.","parts":[{"id":"p1","label":"سرعة دوران القرص النهائية.","answer":15,"unit":"rad/s","tolerance":0.18,"points":2},{"id":"p2","label":"نسبة الطاقة الحركية الابتدائية للنظام إلى الطاقة الحركية النهائية له.","answer":0.6666666666666666,"unit":"","tolerance":0.008,"points":2}]}];
+    const INITIAL_QUESTIONS = [{"id":"rot_01","directorate":"أريحا","year":"2025","type":"mcq","basePoints":2,"prompt":"أثرت قوة مماسية مقدارها (40 N) على حافة قرص نصف قطره (20 cm)، إذا علمت أن التسارع الزاوي للقرص يساوي (0.32 rad/s²) ما القصور الدوراني له بوحدة (kg.m²):","explanation":"القانون\n@math Fr = Iα\n@math I = \\frac{Fr}{α}\n@math = \\frac{40 × 0.2}{0.32}\n@result I = 25 kg·m²","options":["250","25","2.5","0.25"],"correctIndex":1},{"id":"rot_05","directorate":"القدس الشريف","year":"2025","type":"mcq","basePoints":2,"prompt":"كرة مصمتة كتلتها (M) ونصف قطرها (R) تدور حول أحد أقطارها بسرعة زاوية (ω)، ما قيمة السرعة الزاوية لقشرة كروية لها نفس الكتلة ونفس نصف القطر ونفس الزخم الزاوي عندما تدور حول أحد أقطارها؟ (القصور الدوراني للكرة: I=2/5 MR²، القصور الدوراني للقشرة الكروية: I=2/3 MR²).","explanation":"القصور الدوراني\n@math I\\sub{s} = \\frac{2MR²}{5}\n@math I\\sub{h} = \\frac{2MR²}{3}\nحفظ الزخم الزاوي\n@math I\\sub{s}ω = I\\sub{h}ω\\sub{f}\n@math ω\\sub{f} = \\frac{\\frac{2MR²}{5}ω}{\\frac{2MR²}{3}}\n@math = \\frac{3\\cancel{2MR²}ω}{5\\cancel{2MR²}}\n@result ω\\sub{f} = \\frac{3ω}{5}","options":["5ω/3","ω","2ω/3","3ω/5"],"correctIndex":3},{"id":"rot_07","directorate":"القدس الشريف","year":"2025","type":"mcq","basePoints":2,"prompt":"جسمان كرويان كتلة الأول ضعفي كتلة الثاني، وقطر الثاني أربعة أضعاف قطر الأول. إذا كانت الطاقة الحركية الدورانية للجسم الأول نصف طاقة الجسم الثاني، فكم يساوي الزخم الزاوي للجسم الأول؟ [بافتراض تماثل توزيع الكتلة النسبي للجسمين.]","explanation":"القانون\n@math L = √{2IK}\n@math \\frac{I₁}{I₂} = \\frac{2}{16} = \\frac{1}{8}\n@math \\frac{K₁}{K₂} = \\frac{1}{2}\n@math \\frac{L₁}{L₂} = √{\\frac{I₁}{I₂} × \\frac{K₁}{K₂}}\n@math = √{\\frac{1}{8} × \\frac{1}{2}}\n@result \\frac{L₁}{L₂} = \\frac{1}{4}","options":["ربع الزخم الزاوي للجسم الثاني.","نصف الزخم الزاوي للجسم الثاني.","أربعة أضعاف الزخم الزاوي للجسم الثاني.","ضعفي الزخم الزاوي للجسم الثاني."],"correctIndex":0},{"id":"rot_10","directorate":"بيت لحم","year":"2025","type":"mcq","basePoints":2,"prompt":"علل: ازدياد السرعة الزاوية لراقص على الجليد عندما يضم يديه إلى صدره.","explanation":"عند ضم اليدين يقل القصور الدوراني فتزداد السرعة الزاوية لثبات الزخم الزاوي.","options":["يصبح الزخم الزاوي صفراً","يقل القصور الدوراني مع ثبات الزخم الزاوي","يزداد القصور الدوراني مع ثبات الزخم الزاوي","تزداد كتلة الراقص"],"correctIndex":1},{"id":"rot_14","directorate":"بيرزيت","year":"2025","type":"mcq","basePoints":2,"prompt":"ثلاثة أجسام نقطية كتلة كل منها (4 kg) موضوعة على رؤوس مثلث متساوي الأضلاع طول ضلعه (20 cm)، ما القصور الدوراني بالنسبة لمحور عمودي على مستواه وعند منتصف أحد الأضلاع بوحدة (kg.m²):","explanation":"القانون\n@math I = Σmr²\nالتعويض وفق المسافات في الشكل\n@math I = 4(0.1² + 0.1² + 0.03)\n@math = 4 × 0.05\n@result I = 0.2 kg·m²","options":["1.4","0.56","0.2","2.4"],"correctIndex":2},{"id":"rot_20","directorate":"جنوب الخليل","year":"2025","type":"mcq","basePoints":2,"prompt":"أسطوانة وقرص مصمتان لهما نفس الكتلة (m) ويدوران بالسرعة الزاوية نفسها حول محور الأسطوانة الطولي XY كما هو مبين في الشكل، إذا كانت الطاقة الحركية الدورانية للقرص مثلي الطاقة الحركية الدورانية للأسطوانة فما النسبة بين نصفي قطريهما (r/R) علماً بأن I الأسطوانة=1/2 mr²، I القرص=1/2 mR²؟","explanation":"عند ثبات الكتلة والسرعة الزاوية\n@math K = \\frac{Iω²}{2}\n@math I = \\frac{MR²}{2}\n@math K ∝ R²\n@math \\frac{r²}{R²} = \\frac{1}{2}\n@result \\frac{r}{R} = \\frac{1}{√2}","options":["1/2","1","√2","1/√2"],"correctIndex":3,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE1MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxwYXRoIGQ9Ik01MCA0MkgxNzhWMTA4SDUwUTMwIDc1IDUwIDQyIiBmaWxsPSIjZTZlZWYwIiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIxNzgiIGN5PSI3NSIgcng9IjEzIiByeT0iMzMiIGZpbGw9IiNlNmVlZjAiIHN0cm9rZT0iIzI2Mzc0NyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjIwOSIgY3k9Ijc1IiByeD0iMTIiIHJ5PSI0NyIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTYiIHkxPSI3NSIgeDI9IjI3OSIgeTI9Ijc1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjE2IiB5PSI2NCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+WDwvdGV4dD48dGV4dCB4PSIyNzkiIHk9IjY0IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5ZPC90ZXh0Pjx0ZXh0IHg9IjE3MyIgeT0iNjEiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPnI8L3RleHQ+PHRleHQgeD0iMjExIiB5PSI1MCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+UjwvdGV4dD48L3N2Zz4="},{"id":"rot_24","directorate":"جنوب نابلس","year":"2025","type":"mcq","basePoints":2,"prompt":"يدور قرص حول محور ثابت كما في الشكل المجاور، إذا كان التسارع الزاوي عند النقطة (A) التي تبعد (30 cm) عن مركز القرص (15 rad/s²)، ما مقدار التسارع الزاوي عند النقطة (B) التي تبعد (20 cm) عن مركز القرص؟","explanation":"كل نقاط الجسم الصلب لها التسارع الزاوي نفسه: 15 rad/s².","options":["30 rad/s²","15 rad/s²","20 rad/s²","10 rad/s²"],"correctIndex":1,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMTYwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE2MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxlbGxpcHNlIGN4PSIxMjAiIGN5PSI4MCIgcng9IjM1IiByeT0iNjIiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAxMjAgODApIiBmaWxsPSIjYWViZGM4IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIyNSIgeTE9IjEzMCIgeDI9IjIyMSIgeTI9IjM1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGNpcmNsZSBjeD0iMTA2IiBjeT0iNTUiIHI9IjMiIGZpbGw9IiMyNjM3NDciIHN0cm9rZT0iIzI5NDI1MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNzMiIHI9IjMiIGZpbGw9IiMyNjM3NDciIHN0cm9rZT0iIzI5NDI1MyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTMiIHk9IjU1IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5BPC90ZXh0Pjx0ZXh0IHg9IjEwMiIgeT0iODAiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPkI8L3RleHQ+PHRleHQgeD0iMjAyIiB5PSIyOSIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+2YXYrdmI2LEg2KfZhNiv2YjYsdin2YY8L3RleHQ+PHBhdGggZD0iTTI5IDEzNyBRMTYgMTE3IDI4IDEwOSBRNDAgMTA4IDQ2IDEyNSIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48L3N2Zz4="},{"id":"rot_39","directorate":"شمال الخليل","year":"2025","type":"mcq","basePoints":2,"prompt":"يمثل الشكل المجاور جسمين نقطيين مثبتين على سلك رفيع مهمل الكتلة، إذا كان القصور الدوراني للنظام عندما يكون محور الدوران في النقطة (a) يساوي (I) فما قيمة القصور الدوراني إذا كان محور الدوران في النقطة (b)؟","explanation":"القصور الدوراني حول المحورين\n@math I\\sub{a} = 2mr²\n@math I\\sub{b} = 10mr²\n@math \\frac{I\\sub{b}}{I\\sub{a}} = \\frac{10\\cancel{m}\\cancel{r²}}{2\\cancel{m}\\cancel{r²}}\n@result I\\sub{b} = 5I\\sub{a}","options":["4I","3I","2I","5I"],"correctIndex":3,"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTEwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjExMCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxsaW5lIHgxPSIyNSIgeTE9IjYwIiB4Mj0iMzAwIiB5Mj0iNjAiIHN0cm9rZT0iIzI2Mzc0NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDQiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjYwIiByPSIzIiBmaWxsPSIjMjYzNzQ3IiBzdHJva2U9IiMyOTQyNTMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjExNyIgY3k9IjYwIiByPSIxOCIgZmlsbD0iI2Q3ZThlYiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxMTciIHk9IjY1IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5tPC90ZXh0PjxjaXJjbGUgY3g9IjIwOSIgY3k9IjYwIiByPSIzIiBmaWxsPSIjMjYzNzQ3IiBzdHJva2U9IiMyOTQyNTMiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMwMSIgY3k9IjYwIiByPSIxOCIgZmlsbD0iI2Q3ZThlYiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzMDEiIHk9IjY1IiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5tPC90ZXh0Pjx0ZXh0IHg9IjI1IiB5PSI4NCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+YjwvdGV4dD48dGV4dCB4PSIyMDkiIHk9Ijg0IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5hPC90ZXh0Pjx0ZXh0IHg9IjcxIiB5PSI0NyIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+cjwvdGV4dD48dGV4dCB4PSIxNjMiIHk9IjQ3IiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTkyZDQwIj5yPC90ZXh0Pjx0ZXh0IHg9IjI1NSIgeT0iNDciIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxOTJkNDAiPnI8L3RleHQ+PC9zdmc+"},{"id":"rot_43","directorate":"ضواحي القدس","year":"2025","type":"mcq","basePoints":2,"prompt":"يدور قرص قصوره الدوراني (I) بسرعة زاوية (4ω)، يلتصق به إطار آخر قصوره (3I) فتتحرك المجموعة بسرعة زاوية (ω/4)، ما السرعة الزاوية للقرص الثاني قبل التصاقه؟ [اتجاه دوران المجموعة هو اتجاه دوران القرص الأول.]","explanation":"حفظ الزخم الزاوي\n@math 4Iω + 3Iω₂ = 4I(\\frac{ω}{4})\n@math 3Iω₂ = −3Iω\n@math ω₂ = \\frac{−\\cancel{3I}ω}{\\cancel{3I}}\n@result ω₂ = −ω","options":["ω/3 مع اتجاه حركة الأول","3ω عكس اتجاه حركة الأول","ω عكس اتجاه حركة الأول","ω مع اتجاه حركة الأول"],"correctIndex":2},{"id":"rot_48","directorate":"طوباس","year":"2025","type":"mcq","basePoints":2,"prompt":"ماذا يمثل المقدار mr²(ωf − ωi)/Δt في حركة جسم في مسار دائري نصف قطره r تحت تأثير قوة مماسية وحيدة؟","explanation":"القانون\n@math I = mr²\n@math α\\sub{avg} = \\frac{ω\\sub{f} − ω\\sub{i}}{Δt}\n@result τ\\sub{avg} = Iα\\sub{avg} = \\frac{mr²(ω\\sub{f} − ω\\sub{i})}{Δt}\nإذن المقدار يمثل متوسط عزم القوة المماسية. [حُذفت كلمة «منتظم» في التكييف الإلكتروني لتجنب التعارض مع تغيّر السرعة الزاوية.]","options":["عزم القوة المماسية","القوة المماسية","التسارع الزاوي للجسم","عزم القوة المركزية"],"correctIndex":0},{"id":"rot_51","directorate":"طولكرم","year":"2025","type":"mcq","basePoints":2,"prompt":"جسمان (A,B) إذا كان الزخم الزاوي للجسم (A) مثلي الزخم الزاوي للجسم (B) والقصور الدوراني للجسم (A) يساوي أربعة أمثال القصور الدوراني للجسم (B)، فإن:","explanation":"القانون\n@math K = \\frac{L²}{2I}\nبالتعويض وفق العلاقة بين الزخم والقصور للجسمين\n@result K\\sub{A} = K\\sub{B}","options":["K_A=K_B/2","K_A=K_B/4","K_A=K_B","K_A=4K_B"],"correctIndex":2},{"id":"rot_53","directorate":"قباطية","year":"2024","type":"mcq","basePoints":2,"prompt":"وضح المقصود بالعزم.","explanation":"حاصل الضرب الاتجاهي لمتجه الموضع في القوة؛ مقدار العزم Fr sinθ.","options":["حاصل الضرب الاتجاهي لمتجه الموضع في القوة","حاصل ضرب القصور في السرعة الزاوية","معدل تغير الإزاحة الزاوية","حاصل ضرب الكتلة في السرعة"],"correctIndex":0},{"id":"rot_49","directorate":"طولكرم","year":"2025","type":"mcq","basePoints":2,"prompt":"قرصان، القصور الدوراني للأول (0.3 kg.m²) ويدور بمعدل (12 rev/s) حول محور عمودي على مركزه والقصور الدوراني للثاني (0.1 kg.m²) يدور حول نفس المحور دورة كاملة خلال (0.5 s) بعكس اتجاه دوران الأول إذا التحم القرصان، كم تكون السرعة المشتركة لهما بعد الالتحام بوحدة (rad/s)؟","explanation":"حفظ الزخم الزاوي مع مراعاة الاتجاهات\n@math I₁ω₁ + I₂ω₂ = (I₁ + I₂)ω\\sub{f}\n@math ω\\sub{f} = \\frac{0.3 × 24π − 0.1 × 4π}{0.4}\n@math = \\frac{7.2π − 0.4π}{0.4}\n@result ω\\sub{f} = 17π rad/s","options":["8π","10π","17π","19π"],"correctIndex":2},{"id":"rot_09","directorate":"بيت لحم","year":"2025","type":"essay","basePoints":4,"prompt":"قرص دائري كتلته (10 kg) ونصف قطره (20 cm) بدأ حركته من السكون تحت تأثير قوتين (F₁,F₂) إذا دار القرص بسرعة زاوية مقدارها (300 rev/min) خلال ثانيتين من بدء حركته، (اعتبر I=1/2 mr²) احسب:","explanation":"الفرع الأول: القوة\n@math I = \\frac{10 × 0.2²}{2} = 0.2 kg·m²\n@math ω = \\frac{300 × 2π}{60} = 10π rad/s\n@math α = \\frac{10π}{2} = 5π rad/s²\n@math τ = 0.2 × 5π = π N·m\nمن محصلة العزوم وفق الشكل\n@math 0.2(F₁ + 10) = π\n@result F₁ = 5π − 10 ≈ 5.71 N\nالفرع الثاني: الطاقة\n@math K = \\frac{Iω²}{2}\n@math = \\frac{0.2 × (10π)²}{2}\n@result K = 10π² ≈ 98.7 J","parts":[{"id":"p1","label":"1- مقدار القوة (F₁)؟","answer":5.707963267948966,"unit":"N","tolerance":0.0684955592153876,"points":2},{"id":"p2","label":"2- الطاقة الحركية للقرص بعد مرور ثانيتين؟","answer":98.69604401089357,"unit":"J","tolerance":1.184352528130723,"points":2}],"customImageDataUrl":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzAgMTkwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjE5MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImEiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwTDYgM0wwIDZaIiBmaWxsPSIjMjYzNzQ3Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIxMCIgZmlsbD0iI2Y4ZmFmYyIvPjxjaXJjbGUgY3g9IjEzNSIgY3k9Ijk1IiByPSI2MCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxMzUiIGN5PSI5NSIgcj0iMyIgZmlsbD0iIzI2Mzc0NyIgc3Ryb2tlPSIjMjk0MjUzIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTM1IiB5MT0iMzUiIHgyPSIzMyIgeTI9IjM1IiBzdHJva2U9IiMyNjM3NDciIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhKSIvPjx0ZXh0IHg9IjU0IiB5PSI1NiIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+RuKCgiA9IDEwIE48L3RleHQ+PGxpbmUgeDE9IjEzNSIgeTE9IjE1NSIgeDI9IjIzNSIgeTI9IjE1NSIgc3Ryb2tlPSIjMjYzNzQ3IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYSkiLz48dGV4dCB4PSIyMzkiIHk9IjE0NSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE5MmQ0MCI+RuKCgTwvdGV4dD48L3N2Zz4="},{"id":"rot_27","directorate":"جنين","year":"2025","type":"essay","basePoints":4,"prompt":"قرص كتلته (M) ونصف قطره (R) تقف حشرة كتلتها (m) عند حافة القرص الذي يدور حول محور عمودي عليه يمر في مركزه وبسرعة (5/π rev/s) إذا تحركت الحشرة نحو مركز القرص وتوقفت عنده احسب: علماً بأن (M=4m)، (I للقرص=1/2 MR²).","explanation":"الفرع الأول: السرعة النهائية\n@math ω\\sub{i} = \\frac{5}{π} × 2π = 10 rad/s\n@math I\\sub{i} = \\frac{4mR²}{2} + mR² = 3mR²\n@math I\\sub{f} = \\frac{4mR²}{2} = 2mR²\nحفظ الزخم الزاوي\n@math ω\\sub{f} = \\frac{I\\sub{i}ω\\sub{i}}{I\\sub{f}}\n@math = \\frac{3\\cancel{mR²} × 10}{2\\cancel{mR²}}\n@result ω\\sub{f} = 15 rad/s\nالفرع الثاني: نسبة الطاقة\n@math \\frac{K\\sub{i}}{K\\sub{f}} = \\frac{I\\sub{f}}{I\\sub{i}}\n@math = \\frac{2\\cancel{mR²}}{3\\cancel{mR²}}\n@result \\frac{K\\sub{i}}{K\\sub{f}} = \\frac{2}{3}","parts":[{"id":"p1","label":"سرعة دوران القرص النهائية.","answer":15,"unit":"rad/s","tolerance":0.18,"points":2},{"id":"p2","label":"نسبة الطاقة الحركية الابتدائية للنظام إلى الطاقة الحركية النهائية له.","answer":0.6666666666666666,"unit":"","tolerance":0.008,"points":2}]}];
 
     /* Persistent Storage Keys */
     const STORAGE_KEY_BANK = "tawjihi_rotation_exam2_2025_bank_v9_math_literal_review_20261128_publish_review2_release_r1_rot_audit_20261129";
@@ -3865,25 +3898,45 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
       });
     }
 
-    /* Audio Synthesizer */
+    /* Soft interface audio V22 — short, quiet and independent of answer correctness. */
+    const SOUND_PREF_KEY = "tawjihi:interface:sound:v22";
     let soundEnabled = true;
+    try { soundEnabled = localStorage.getItem(SOUND_PREF_KEY) !== "off"; } catch(e) {}
     let audioCtx = null;
-
+    let lastInterfaceSound = -Infinity;
+    const activeInterfaceSounds = new Set();
+    // V26: restrained UI sound, same click on navigation, no milestone noise.
     function playTone(type = "click") {
-      if (!soundEnabled) return;
+      if (!soundEnabled || type === "milestone") return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
-        const notes = type === "submit" ? [392,493.88,587.33] : type === "milestone" ? [440,554.37,659.25] : type === "nav" ? [440] : [540];
-        const now = audioCtx.currentTime;
-        notes.forEach((freq,i)=>{
-          const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-          const t=now+i*.085, duration=notes.length>1?.19:.075;
-          osc.type="sine"; osc.frequency.value=freq; osc.connect(gain); gain.connect(audioCtx.destination);
-          gain.gain.setValueAtTime(.0001,t); gain.gain.linearRampToValueAtTime(notes.length>1?.026:.018,t+.012);
-          gain.gain.exponentialRampToValueAtTime(.0001,t+duration); osc.start(t); osc.stop(t+duration+.01);
-        });
-      } catch(e) {}
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!audioCtx) audioCtx = new Audio();
+        const ctx = audioCtx;
+        const play = () => {
+          if (!soundEnabled || ctx.state !== "running") return;
+          const now = ctx.currentTime;
+          if (type !== "submit" && now - lastInterfaceSound < .14) return;
+          lastInterfaceSound = now;
+          for (const node of activeInterfaceSounds) { try { node.stop(now); } catch(e) {} }
+          const note = (freq, duration, level, delay=0) => {
+            const t = now + delay;
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = "sine"; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(.0001,t);
+            gain.gain.exponentialRampToValueAtTime(level,t+.012);
+            gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+            osc.connect(gain); gain.connect(ctx.destination);
+            activeInterfaceSounds.add(osc);
+            osc.onended=()=>{activeInterfaceSounds.delete(osc);osc.disconnect();gain.disconnect();};
+            osc.start(t);osc.stop(t+duration+.005);
+          };
+          if (type === "submit") {
+            note(392,.28,.032); note(523.25,.24,.023,.11);
+          } else note(510,.055,.012);
+        };
+        if(ctx.state==="suspended")ctx.resume().then(play).catch(()=>{});else play();
+      }catch(e){}
     }
 
     /* Exam State */
@@ -4696,13 +4749,60 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
       scrollExamPageTop();
     }
 
+    // Explicit, offline mathematical notation: nested fractions and precise factor cancellation.
+    function renderWorkedMath(source) {
+      const str=String(source); let i=0;
+      function group(){
+        if(str[i]!=="{") return "";
+        i++; const html=sequence("}"); if(str[i]==="}")i++; return html;
+      }
+      function sequence(end){
+        let out="";
+        while(i<str.length && str[i]!==end){
+          if(str[i]==="\\"){
+            const command=/^\\([a-z]+)/.exec(str.slice(i));
+            if(!command){out+=physicsEscape(str[i++]);continue;}
+            const name=command[1];i+=command[0].length;
+            if(name==="frac"){
+              const numerator=group(),denominator=group();
+              out+='<span class="v26-frac"><span>'+numerator+'</span><span>'+denominator+'</span></span>';
+            }else if(name==="cancel"){out+='<span class="v26-cancel">'+group()+'</span>';}
+            else if(name==="sub"){out+='<sub>'+group()+'</sub>';}
+            else if(name==="sup"){out+='<sup>'+group()+'</sup>';}
+            else if(name==="left"){out+='<span class="v26-parenthesis">(</span>'+group()+'<span class="v26-parenthesis">)</span>';}
+            else if(name==="text"){out+='<bdi dir="rtl">'+group()+'</bdi>';}
+            else {out+=physicsEscape(command[0]);}
+          }else if(str[i]==="√" && str[i+1]==="{"){
+            i++;out+='<span class="v26-root"><span>√</span><span>'+group()+'</span></span>';
+          }else{out+=physicsEscape(str[i++]);}
+        }
+        return out;
+      }
+      return sequence(null);
+    }
+
     function formatReviewSolutionLines(value) {
-      return String(value ?? "").split(/\r\n?|\n/).map(line => {
-        const clean = line.trim();
-        if (!clean) return "";
-        const arabic = /[\u0621-\u064A]/.test(clean);
-        return `<div class="review-solution-line" dir="${arabic ? "rtl" : "ltr"}">${formatPhysicsText(clean)}</div>`;
+      const lines=String(value ?? "").split(/\r\n?|\n/).map(x=>x.trim()).filter(Boolean);
+      if(!lines.length)return '<div class="review-solution-line">لم يُضف شرح لهذا السؤال.</div>';
+      return lines.map(clean=>{
+        const math=/^@(math|result)\s+(.+)$/.exec(clean);
+        if(math){
+          const result=math[1]==="result";
+          return '<div class="review-solution-line v26-equation '+(result?"solution-result":"")+'">'+(result?'<span class="v26-result-label">الناتج النهائي</span>':'')+'<div class="v26-math" dir="ltr">'+renderWorkedMath(math[2])+'</div></div>';
+        }
+        const heading=/^(الفرع|أولاً:|ثانياً:|ثالثاً:|المعطيات|القانون|التعويض)/.test(clean);
+        const cls=heading?"solution-heading":/^ملاحظة:/.test(clean)?"solution-note":/^الناتج:/.test(clean)?"solution-result":"";
+        return '<div class="review-solution-line '+cls+'" dir="rtl">'+formatPhysicsText(clean)+'</div>';
       }).join("");
+    }
+
+    function displayReviewNumber(value) {
+      const raw = String(value ?? "");
+      if (!raw.trim() || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)) return raw;
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return raw;
+      const rounded = Number(n.toPrecision(7));
+      return String(rounded);
     }
 
     function renderReviewItems() {
@@ -4732,13 +4832,13 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
         let ansSection = "";
         if (it.q.type === "mcq") {
           ansSection = `
-            <div style="font-size: 0.86rem; margin-top: 8px;">
+            <div class="review-comparison" style="margin-top: 10px;">
               <div>
-                <strong>إجابتك:</strong> <span style="color: ${it.status === "correct" ? "var(--accent-emerald-bright)" : "#fb7185"};"><span class="review-value">${formatOptionText(it.userAnswerText)}</span></span>
+                <span class="review-comparison-label">إجابتك</span> <span style="color: ${it.status === "correct" ? "var(--accent-emerald-bright)" : "#fb7185"};"><span class="review-value">${formatOptionText(it.userAnswerText)}</span></span>
                 ${it.userAnswerImg ? `<img src="${it.userAnswerImg}" alt="صورة إجابتك" class="review-opt-img" />` : ""}
               </div>
-              <div style="margin-top:6px;">
-                <strong>الإجابة الصحيحة:</strong> <span style="color: var(--accent-emerald-bright);"><span class="review-value">${formatOptionText(it.correctAnswerText)}</span></span>
+              <div>
+                <span class="review-comparison-label">الإجابة الصحيحة</span> <span style="color: var(--accent-emerald-bright);"><span class="review-value">${formatOptionText(it.correctAnswerText)}</span></span>
                 ${it.correctAnswerImg ? `<img src="${it.correctAnswerImg}" alt="صورة الإجابة الصحيحة" class="review-opt-img" />` : ""}
               </div>
             </div>
@@ -4749,7 +4849,7 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
             return `
               <div style="padding: 8px 11px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border-subtle); font-size: 0.84rem;">
                 <div style="font-weight: 700;"><span class="review-part-label">${formatPhysicsText(pd.label)}</span> <span style="color: var(--accent-teal);">(${pd.earned}/${pd.max})</span></div>
-                <div>إجابتك: <strong style="color: ${cColor};"><span class="review-value">${formatPhysicsText(`${pd.userVal} ${pd.unit}`)}</span></strong> | النموذجية: <strong style="color: var(--accent-emerald-bright);"><span class="review-value">${formatPhysicsText(`${pd.correctVal} ${pd.unit}`)}</span></strong></div>
+                <div class="review-comparison"><div><span class="review-comparison-label">إجابتك</span><strong style="color: ${cColor};"><span class="review-value">${formatPhysicsText(pd.status === "unanswered" ? pd.userVal : `${pd.userVal} ${pd.unit}`)}</span></strong></div><div><span class="review-comparison-label">الإجابة النموذجية</span><strong style="color: var(--accent-emerald-bright);"><span class="review-value">${formatPhysicsText(`${displayReviewNumber(pd.correctVal)} ${pd.unit}`)}</span></strong></div></div>
               </div>
             `;
           }).join("") + `</div>`;
@@ -4764,7 +4864,7 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
             <div class="review-prompt" style="font-weight: 700; font-size: 0.94rem;">${formatPhysicsText(it.q.prompt)}</div>
             ${customQImgHtml}
             ${ansSection}
-            <div class="explanation-box"><strong>الحل النموذجي والتفسير:</strong>
+            <div class="explanation-box"><div class="solution-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Zm0 0a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg><strong>الحل النموذجي والتفسير</strong></div>
 <div class="review-solution-text">${formatReviewSolutionLines(it.q.explanation || "")}</div></div>
           </div>
         `;
@@ -4804,6 +4904,7 @@ html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{
 
     document.getElementById("soundToggleBtn").addEventListener("click", () => {
       soundEnabled = !soundEnabled;
+      try {localStorage.setItem(SOUND_PREF_KEY,soundEnabled?'on':'off');}catch(e){}
       const btn = document.getElementById("soundToggleBtn");
       document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
       btn.classList.toggle("muted", !soundEnabled);
