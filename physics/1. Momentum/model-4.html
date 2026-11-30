@@ -3089,6 +3089,87 @@ html[data-lesson=momentum][data-theme] #examView .question-card{
 }
 html[data-lesson=momentum][data-theme] #examView .question-card .options-list::before{opacity:.765;}
 </style>
+<style id="physicsFinishV23">
+/* Physics V23: universal submission and results artwork; no grading changes. */
+html[data-lesson][data-theme] #submitModal .modal-panel,
+html[data-lesson][data-theme] #resultsView .results-card{
+ --text-primary:#f1f7ff;--text-secondary:#c1d4e9;--text-muted:#9cb4d0;
+ --bg-card:#0c2540;--bg-input:#0a2039;--border-subtle:#355879;
+ --accent-emerald-bright:#76efaf;--accent-teal:#82dfff;--accent-amber:#ffdc83;--accent-rose:#ff91a7;
+ color:#f1f7ff!important;
+ background:linear-gradient(180deg,#06182e8c,#071b33e8 30%,#071b33f2 75%,#06182ed4),var(--v16-panel) center top/100% 420px no-repeat,#081b31!important;
+ border:1px solid #6bb8f4!important;box-shadow:0 0 18px #218fff38,inset 0 0 15px #268bdf20!important;
+}
+html[data-lesson][data-theme] #submitModal.open .modal-panel{animation:physicsFinishAppear .24s ease-out both;}
+html[data-lesson][data-theme] #submitModal .modal-head{padding:10px 9px;border-radius:12px;border-bottom:1px solid #598fc1!important;background:linear-gradient(90deg,#071d3560,#071d35ed 70%),var(--v18-counter) center/100% 100% no-repeat!important;}
+html[data-lesson][data-theme] #submitModal .modal-title{color:#fff!important;}
+html[data-lesson][data-theme] #submitModal .close-x{background:#102e4f!important;border-color:#6097cb!important;color:#fff!important;}
+html[data-lesson][data-theme] :is(#submitModal,#resultsView) .summary-strip{
+ background:linear-gradient(90deg,#081d35a0,#081d35e8 55%),var(--v16-option) center/100% 100% no-repeat,#0a2039!important;
+ color:#edf6ff!important;border:1px solid #527fab!important;
+}
+html[data-lesson][data-theme] #submitSummaryBody .summary-strip:nth-child(2){
+ background:linear-gradient(90deg,#042e20b0,#042e20d9 68%),var(--v18-answered) center/100% 100% no-repeat,#063a26!important;border-color:#54d68a!important;
+}
+html[data-lesson][data-theme] #submitSummaryBody .summary-strip:nth-child(3),
+html[data-lesson][data-theme] #submitSummaryBody .summary-strip:nth-child(4){
+ background:linear-gradient(90deg,#392204b0,#2a1c0de8 65%),var(--v18-streak) center/100% 100% no-repeat,#30210b!important;border-color:#e4b95b!important;
+}
+html[data-lesson][data-theme] :is(#confirmSubmitBtn,#retakeExamBtn){
+ background:linear-gradient(135deg,#1247c144,#104ac350),var(--v16-button) center/100% 100% no-repeat,#144ccf!important;
+ color:#fff!important;border:1px solid #81d9ff!important;box-shadow:0 0 10px #3298ff55,inset 0 0 7px #8ee1ff35!important;
+}
+html[data-lesson][data-theme] #cancelSubmitBtn{
+ background:linear-gradient(145deg,#102b48,#0a1c32)!important;color:#edf6ff!important;border:1px solid #688db1!important;
+}
+html[data-lesson][data-theme] #submitModal .modal-panel > div:last-child{flex-wrap:wrap;}
+html[data-lesson][data-theme] #submitModal .modal-panel > div:last-child > button{flex:1 1 130px;min-height:44px;}
+html[data-lesson][data-theme] #resultsView .results-banner{
+ background:linear-gradient(180deg,#06162c7a,#06182dd9 70%),var(--v16-flag) center/100% 100% no-repeat,#09233d!important;
+ border:1px solid #e3bd70!important;box-shadow:0 0 10px #d5a74928,inset 0 0 15px #298aff2b!important;
+ color:#f6faff!important;
+}
+html[data-lesson][data-theme] #resultsView #resultMotivationBadge{
+ background:linear-gradient(145deg,#26381e,#0a2639)!important;color:#ffe1a0!important;border:1px solid #dcb765!important;
+}
+html[data-lesson][data-theme] #resultsView #resultMotivationMsg{color:#c6daee!important;}
+html[data-lesson][data-theme] #resultsView .res-box{
+ background:linear-gradient(150deg,#06273b55,#061b32e6 64%),var(--v18-counter) center/100% 100% no-repeat,#0a2541!important;border:1px solid #6cc7ff!important;color:#f5f9ff!important;
+}
+html[data-lesson][data-theme] #resultsView .res-box:nth-child(1),
+html[data-lesson][data-theme] #resultsView .res-box:nth-child(3){
+ background:linear-gradient(135deg,#06382077,#052a20db 70%),var(--v18-answered) center/100% 100% no-repeat,#073926!important;border-color:#61e09b!important;
+}
+html[data-lesson][data-theme] #resultsView .res-box:nth-child(4){
+ background:linear-gradient(135deg,#4a1327a8,#2a1224f2 75%),var(--v18-streak) center/100% 100% no-repeat,#361524!important;border-color:#f5849b!important;
+}
+html[data-lesson][data-theme] #resultsView .res-val{font-variant-numeric:tabular-nums;text-shadow:0 0 9px currentColor;}
+html[data-lesson][data-theme] #resultsView .res-val.emerald{color:#84ffc0!important;}
+html[data-lesson][data-theme] #resultsView .res-val.cyan{color:#83e4ff!important;}
+html[data-lesson][data-theme] #resultsView .res-val.rose{color:#ffb0c0!important;}
+html[data-lesson][data-theme] #resultsView .res-val.amber{color:#ffe09b!important;}
+html[data-lesson][data-theme] #resultsView .res-lbl{color:#e1edfa!important;}
+html[data-lesson][data-theme] #resultsView .filter-pill:not(.active){
+ background:#102a46!important;color:#e2efff!important;border:1px solid #668fb9!important;
+}
+html[data-lesson][data-theme] #resultsView .filter-pill.active{
+ background:var(--v16-button) center/100% 100% no-repeat,#124dcc!important;color:white!important;border:1px solid #7ddaff!important;box-shadow:0 0 7px #47b7ff55!important;
+}
+html[data-lesson][data-theme] #resultsView .review-item{
+ background:linear-gradient(165deg,#0a2643ca,#081a30f5 32%),var(--v16-panel) top center/100% 160px no-repeat,#081a30!important;color:#f0f7ff!important;
+}
+html[data-lesson][data-theme] #resultsView .review-item.is-correct{border-color:#55d58f!important;}
+html[data-lesson][data-theme] #resultsView .review-item.is-wrong{border-color:#f58ca4!important;}
+html[data-lesson][data-theme] #resultsView .review-item.is-unanswered{border-color:#e5be68!important;}
+html[data-lesson][data-theme] #resultsView .review-item .source-chip{background:#102e4d!important;color:#e6f3ff!important;border-color:#5685b1!important;}
+html[data-lesson][data-theme] #resultsView .review-item .explanation-box{
+ background:linear-gradient(145deg,#102f4ddb,#0a233de8),var(--v16-option) center/100% 100% no-repeat,#0b2844!important;
+ border-inline-start-color:#63c9ff!important;color:#deedff!important;
+}
+html[data-lesson][data-theme] #resultsView .review-item .explanation-box strong{color:#8fddff!important;}
+@keyframes physicsFinishAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){html[data-lesson][data-theme] #submitModal.open .modal-panel{animation:none!important;}}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
