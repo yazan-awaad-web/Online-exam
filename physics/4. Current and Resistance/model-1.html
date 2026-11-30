@@ -3493,6 +3493,14 @@ html[data-lesson=current][data-theme] body #setupView .hero-card .hero-desc{
  text-shadow:0 1px 5px #02070e,0 0 9px #02070e!important;
 }
 </style>
+<style id="current-typeset-radicals-v36">
+#resultsView .v26-math sub,#resultsView .v26-math sup{font-size:.69em!important;line-height:0!important;}
+#resultsView .v26-math sub{vertical-align:-.25em;}
+#resultsView .v26-math sup{vertical-align:.48em;}
+#resultsView .v26-root.v36-radical{display:inline-flex!important;position:relative!important;align-items:stretch!important;padding:0 0 0 .79em!important;margin:0 .10em 0 .05em!important;vertical-align:middle!important;line-height:1.2!important;direction:ltr!important;overflow:visible!important;}
+#resultsView .v36-radical>.v36-radical-sign{display:block!important;position:absolute!important;left:0!important;top:0!important;width:calc(.79em + 1px)!important;height:100%!important;overflow:visible!important;color:inherit!important;max-width:none!important;}
+#resultsView .v36-radical>.v36-radicand{display:inline-block!important;align-self:stretch!important;border-top:1.5px solid currentColor!important;padding:.11em .11em .03em .12em!important;min-height:1.05em;line-height:1.2!important;}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
@@ -5085,7 +5093,16 @@ html[data-lesson=current][data-theme] body #setupView .hero-card .hero-desc{
             else if(name==="text"){out+='<bdi dir="rtl">'+group()+'</bdi>';}
             else {out+=physicsEscape(command[0]);}
           }else if(str[i]==="√" && str[i+1]==="{"){
-            i++;out+='<span class="v26-root"><span>√</span><span>'+group()+'</span></span>';
+            i++; const radicand=group();
+            out+='<span class="v26-root v36-radical"><svg class="v36-radical-sign" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 54 L5 50 L11 97 L21 1 L24 1" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="square"/></svg><span class="v36-radicand">'+radicand+'</span></span>';
+          }else if(str[i]==="_" && /^_[A-Za-z0-9]+/.test(str.slice(i))){
+            const token=/^_([A-Za-z0-9]+)/.exec(str.slice(i));
+            i+=token[0].length;out+='<sub>'+physicsEscape(token[1])+'</sub>';
+          }else if(/^[₀-₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧᵦ𝒸]+/u.test(str.slice(i))){
+            const token=/^[₀-₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧᵦ𝒸]+/u.exec(str.slice(i))[0];
+            const chars={"ₐ":"a","ₑ":"e","ₕ":"h","ᵢ":"i","ⱼ":"j","ₖ":"k","ₗ":"l","ₘ":"m","ₙ":"n","ₒ":"o","ₚ":"p","ᵣ":"r","ₛ":"s","ₜ":"t","ᵤ":"u","ᵥ":"v","ₓ":"x","ᵧ":"y","ᵦ":"b","𝒸":"c"};
+            const plain=Array.from(token,c=>c>="₀"&&c<="₉"?String(c.charCodeAt(0)-0x2080):(chars[c]||c)).join("");
+            i+=token.length;out+='<sub>'+physicsEscape(plain)+'</sub>';
           }else{out+=physicsEscape(str[i++]);}
         }
         return out;
