@@ -3501,26 +3501,31 @@ html[data-lesson=current][data-theme] body #setupView .hero-card .hero-desc{
 #resultsView .v36-radical>.v36-radical-sign{display:block!important;position:absolute!important;left:0!important;top:0!important;width:calc(.79em + 1px)!important;height:100%!important;overflow:visible!important;color:inherit!important;max-width:none!important;}
 #resultsView .v36-radical>.v36-radicand{display:inline-block!important;align-self:stretch!important;border-top:1.5px solid currentColor!important;padding:.11em .11em .03em .12em!important;min-height:1.05em;line-height:1.2!important;}
 </style>
-<style id="physics-submit-responsive-v38">
+<style id="physics-submit-responsive-v39">
 html[data-lesson][data-theme] #submitModal .modal-panel > div:last-child {
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;width:100%;min-width:0;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;min-width:0!important;align-items:stretch!important;
 }
-html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn) {
- width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
- padding:12px 8px!important;min-height:64px!important;height:auto!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;line-height:1.6!important;font-size:clamp(.81rem,3.65vw,1rem)!important;
- display:flex!important;align-items:center!important;justify-content:center!important;transition:transform .18s ease,filter .2s ease,box-shadow .2s ease!important;
+html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn){
+ position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;min-height:76px!important;height:auto!important;
+ padding:12px 5px!important;text-align:center!important;text-indent:0!important;font-size:clamp(.78rem,3.55vw,1.02rem)!important;line-height:1.55!important;letter-spacing:normal!important;
+ white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;transition:transform .18s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn) > .submit-label-v39{
+ display:block!important;position:relative!important;z-index:2!important;width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;line-height:inherit!important;
 }
 html[data-lesson][data-theme] #submitModal #cancelSubmitBtn{
- background:linear-gradient(135deg,#102c4de0,#0c2542a8),var(--v18-counter,none) center/100% 100% no-repeat,#102c4d!important;
- border:1px solid #82c3f3!important;color:#f1f8ff!important;box-shadow:0 0 10px #3298ff35,inset 0 0 13px #76caff35!important;
+ background:linear-gradient(135deg,#102c4db0,#0c2542b8),var(--v18-counter,none) center/100% 100% no-repeat,#102c4d!important;
+ border:1px solid #82c3f3!important;color:#f1f8ff!important;box-shadow:0 0 12px #3298ff50,inset 0 0 15px #76caff45!important;
 }
 html[data-lesson][data-theme] #submitModal #cancelSubmitBtn::before{
- content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#8fdcff35 47%,transparent 76%);background-size:250% 100%;animation:submitReturnGlowV38 4s ease-in-out infinite;
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 12%,#8fdcff55 48%,transparent 78%);background-size:250% 100%;animation:submitReturnGlowV39 4s ease-in-out infinite;
 }
-@keyframes submitReturnGlowV38{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes submitReturnGlowV39{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn)::after{display:none!important;}
 html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn):is(:hover,:focus-visible){filter:brightness(1.12);box-shadow:0 0 14px #59bfff88,inset 0 0 10px #a0dfff55!important;}
 html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBtn):active{transform:scale(.97);}
-@media(max-width:340px){html[data-lesson][data-theme] #submitModal .modal-panel > div:last-child{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:340px){html[data-lesson][data-theme] #submitModal .modal-panel > div:last-child{grid-template-columns:minmax(0,1fr)!important;}}
 @media(prefers-reduced-motion:reduce){html[data-lesson][data-theme] #submitModal #cancelSubmitBtn::before{animation:none!important;}}
 </style>
 </head>
@@ -3774,8 +3779,8 @@ html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBt
       </div>
       <div id="submitSummaryBody" style="margin-bottom: 16px;"></div>
       <div style="display: flex; gap: 10px; justify-content: flex-end;">
-        <button type="button" class="btn-nav shine-btn" id="cancelSubmitBtn">العودة إلى الامتحان</button>
-        <button type="button" class="btn-submit-exam shine-btn" id="confirmSubmitBtn">تأكيد التسليم النهائي</button>
+        <button type="button" class="btn-nav shine-btn" id="cancelSubmitBtn" aria-label="العودة إلى الامتحان"><span class="submit-label-v39">العودة إلى</span><span class="submit-label-v39">الامتحان</span></button>
+        <button type="button" class="btn-submit-exam shine-btn" id="confirmSubmitBtn" aria-label="تأكيد التسليم النهائي"><span class="submit-label-v39">تأكيد التسليم</span><span class="submit-label-v39">النهائي</span></button>
       </div>
     </div>
   </div>
