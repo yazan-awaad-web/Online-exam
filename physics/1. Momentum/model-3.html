@@ -4489,7 +4489,7 @@ html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBt
         }
         return out + physicsEscape(str.slice(prev));
       };
-      let s = raw.replace(/\b(?:kg[·⋅]m\/s|m\/s(?:²|\^2)?|J[·⋅]s\s*\/\s*m)\b/g, u => protect(base(u)));
+      let s = raw.replace(/(?<![A-Za-zΑ-ω_])(?:kg\s*[·⋅.]\s*m\s*\/\s*s(?:²|³|\^2|\^3)?|(?:m|cm|mm|km)\s*\/\s*(?:s(?:²|³|\^2|\^3)?|h)|(?:J|N|W|C)\s*\/\s*(?:kg|m|s|C|A|V)|J\s*[·⋅.]\s*s\s*\/\s*m)(?![A-Za-zΑ-ω0-9_])/gi, u => protect(base(u.replace(/\s*\/\s*/g, "/"))));
       // Fractions in parentheses and simple symbolic/numerical quotients. Never infer a new grouping.
       const atom = String.raw`(?:√\([^()]+\)|\([^()]+\)|\|[A-Za-zΑ-ωΔΣ₀-₉_]+\||√?[A-Za-zΑ-ωΔΣ0-9₀-₉⁰-⁹⁻⁺_.]+)`;
       const simpleFraction = new RegExp(`(${atom})\\s*/\\s*(${atom})`, "gu");
@@ -4503,7 +4503,7 @@ html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBt
         if (/[\uE000\uE001]/.test(m) || /\uE000\d*$/.test(before) || /^\uE001/.test(after)) return m;
         if (/^(?:m|s|kg|N|J)$/.test(a) && /^(?:m|s|kg|N|J)$/.test(b)) return m;
         // A trailing factor in a denominator such as π r must not be accidentally excluded.
-        if (/^\s+[A-Za-zΑ-ω][A-Za-zΑ-ω0-9_₀-₉]*/.test(after) && !b.startsWith("(")) return m;
+        if (/^\s+[A-Za-zΑ-ω][A-Za-zΑ-ω0-9_₀-₉]*/.test(after) && !b.startsWith("(") && !(/^\d+$/.test(a) && /^\d+$/.test(b))) return m;
         // If the numerator is immediately preceded by another factor, keep the slash as typed.
         if (/[A-Za-zΑ-ω0-9₀-₉)]\s+$/.test(before)) return m;
         return protect(fraction(a,b));
