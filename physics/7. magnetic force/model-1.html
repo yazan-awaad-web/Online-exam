@@ -5458,6 +5458,7 @@ html[data-lesson=force][data-theme] body #mainTopHeader .brand-title{text-shadow
           if (item.calcType === "period") res = v2>0 ? 2*Math.PI*v1/v2 : NaN;
           else if (item.calcType === "cyclof") res = v2>0 ? v1/(2*Math.PI*v2) : NaN;
           else if (item.calcType === "parallelforce") res = v2>0 ? 2e-7*v1/v2 : NaN;
+          else if (item.calcType === "forceDiff") res = Math.abs(v1-v2);
           else if (item.calcType === "wireField") res = v2>0 ? 2e-7*v1/v2 : NaN;
           else if (item.calcType === "loopField") res = v2>0 ? 2*Math.PI*1e-7*v1/v2 : NaN;
           else if (item.calcType === "solField") res = v2>0 ? 4*Math.PI*1e-7*v1/v2 : NaN;
