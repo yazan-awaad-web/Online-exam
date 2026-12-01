@@ -3558,13 +3558,15 @@ html[data-lesson=mf][data-theme] body #mainTopHeader.top-header::before{display:
 html[data-lesson=mf][data-theme] body #mainTopHeader .brand-title{text-shadow:0 2px 6px #03101f,0 0 8px #04172b!important}
 #setupView #mfHeroV49.hero-card{
 position:relative!important;isolation:isolate!important;overflow:hidden!important;
-background:linear-gradient(180deg,#041b2f70 0%,#061c3280 25%,#071a2a30 48%,#061b3170 75%,#05192bb0 100%),var(--mf-cover-v54) center/100% 100% no-repeat,#06172b!important;
+background:linear-gradient(180deg,#06172b25 0%,#06172b60 20%,#06172b 55%,#06172b 100%),var(--mf-cover-v54) center top/100% 430% no-repeat,#06172b!important;
 border:1px solid #3f89ba!important;box-shadow:0 0 24px #1e91e42e,inset 0 0 14px #4eb3ff14!important;
 }
-#setupView #mfHeroV49.hero-card::before{
-content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-background:linear-gradient(180deg,#03192c75 0%,#03192c40 30%,#03192c00 42%,#03192c00 66%,#03192c66 82%,#03192c90 100%)!important;
-mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important;transform:none!important;filter:none!important;animation:none!important;pointer-events:none!important;z-index:0!important;border:0!important;
+#setupView #mfHeroV49.hero-card::before{display:none!important;content:none!important}
+#setupView #mfHeroV49.hero-card::after{
+content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:var(--mf-floor-y,65%)!important;bottom:0!important;width:100%!important;height:auto!important;
+background:linear-gradient(180deg,#06172b00,#06172b66 45%,#06172b55 100%),var(--mf-cover-v54) center bottom/100% 650% no-repeat!important;
+-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000)!important;mask-image:linear-gradient(180deg,transparent,#000 22%,#000)!important;
+opacity:1!important;transform:none!important;filter:none!important;animation:none!important;pointer-events:none!important;z-index:0!important;border:0!important;border-radius:0!important;
 }
 #setupView #mfHeroV49>.momentum-scene{
 background:var(--mf-cover-v54) center/100% 100% no-repeat!important;position:relative!important;aspect-ratio:3/1!important;flex:none!important;
@@ -6097,5 +6099,8 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 
+<script id="mf-photo-position-v54">
+(function(){function init(){const hero=document.getElementById('mfHeroV49'),scene=hero?.querySelector('.momentum-scene');if(!scene)return;function align(){const card=hero.getBoundingClientRect(),slot=scene.getBoundingClientRect();if(card.width<1||slot.width<1)return;hero.style.setProperty('--mf-floor-y',(slot.bottom-card.top-hero.clientTop-slot.height*.18)+'px');}align();if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(align);ro.observe(hero);ro.observe(scene);}window.addEventListener('resize',align);if(document.fonts)document.fonts.ready.then(align);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
 </body>
 </html>
