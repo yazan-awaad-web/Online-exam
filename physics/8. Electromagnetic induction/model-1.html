@@ -3698,19 +3698,36 @@ html[data-lesson=force][data-theme] body #mainTopHeader.top-header{background:li
 }
 #setupView #mfHeroV49 .stat-box{background:linear-gradient(155deg,#133755a6,#05182cbd)!important;box-shadow:inset 0 0 16px #69c7ff12,0 0 12px #2c8fc124!important}
 </style>
-<style id="induction-v66">
+<style id="induction-v67">
+/* One continuous light layer from edge to edge; no separate stripes behind the picture. */
 html[data-lesson=force][data-theme] body #mainTopHeader.top-header{
-background:linear-gradient(90deg,transparent 0%,transparent 25%,#06182d33 36%,#06182de8 53%,#06182d 75%),url("./induction-header-v66.webp") left center/auto 100% no-repeat,#06182d!important;
-background-size:100% 100%,auto 100%!important;
+background:url("./induction-header-light-v67.svg") center/100% 100% no-repeat,
+linear-gradient(90deg,transparent 0%,transparent 41%,#061b3340 47%,#061b3300 63%),
+url("./induction-header-v66.webp") left center/54% auto no-repeat,
+radial-gradient(ellipse at 14% 50%,#123e65 0%,transparent 57%),
+radial-gradient(ellipse at 98% 20%,#15557a68,transparent 58%),
+linear-gradient(135deg,#061a30,#06152c 58%,#0a2a48)!important;
+background-size:100% 100%,100% 100%,54% auto,100% 100%,100% 100%,100% 100%!important;
 }
-@media(min-width:700px){html[data-lesson=force][data-theme] body #mainTopHeader.top-header{background-size:100% 100%,auto 100%!important}}
-#setupView #mfHeroV49.hero-card > .mf-art-v57{background:url("./induction-glow-v66.svg") center/100% 100% no-repeat!important;opacity:1!important}
-#setupView #mfHeroV49.hero-card > .mf-art-v57::after{background:linear-gradient(180deg,#03132712 0%,#03132720 29%,#03132703 52%,#03132710 72%,#03132712 100%)!important}
-#setupView #mfHeroV49.hero-card > .momentum-scene{
--webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 88%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 88%,transparent 100%)!important;
-background-blend-mode:normal!important;filter:none!important;
+html[data-lesson=force][data-theme] body #mainTopHeader .brand-title{text-shadow:0 2px 5px #020b18,0 0 12px #020b18!important}
+@media(min-width:700px){
+html[data-lesson=force][data-theme] body #mainTopHeader.top-header{background-size:100% 100%,100% 100%,min(42%,420px) auto,100% 100%,100% 100%,100% 100%!important;}
 }
-#setupView #mfHeroV49 .stat-box{background:linear-gradient(155deg,#1337558c,#05182cb0)!important;box-shadow:inset 0 0 16px #69c7ff20,0 0 14px #2c8fc13b!important}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49.hero-card{background:radial-gradient(ellipse at 0% 10%,#145c8e55,transparent 35%),radial-gradient(ellipse at 95% 88%,#17628e66,transparent 38%),linear-gradient(180deg,#061a32,#031b35 48%,#061a32 100%)!important;isolation:isolate!important;overflow:hidden!important;}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49.hero-card > .mf-art-v57{background:none!important;opacity:0!important;}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49.hero-card > .momentum-scene{
+background:url("./induction-hero-v65.webp") center/100% auto no-repeat!important;
+-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 84%,transparent 100%)!important;
+mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 84%,transparent 100%)!important;
+z-index:1!important;filter:none!important;
+}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49.hero-card > .induction-continuous-glow{
+position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;z-index:2!important;pointer-events:none!important;border-radius:inherit!important;
+background:url("./induction-hero-light-v67.svg") center/100% 100% no-repeat!important;
+mix-blend-mode:screen!important;
+}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49.hero-card > :not(.mf-art-v57):not(.momentum-scene):not(.lesson-motif):not(.induction-continuous-glow){position:relative!important;z-index:3!important}
+html[data-lesson=force][data-theme] body #setupView #mfHeroV49 .stat-box{background:linear-gradient(155deg,#1337558c,#05182ca8)!important;box-shadow:inset 0 0 20px #69c7ff24,0 0 15px #2c8fc140!important}
 </style>
 </head>
 <body>
@@ -3758,7 +3775,8 @@ background-blend-mode:normal!important;filter:none!important;
 
         <div class="lesson-identity"><bdi>08</bdi>فيزياء · الحث الكهرومغناطيسي</div>
         <h1 class="hero-h1" id="heroLessonTitle">الحث الكهرومغناطيسي 1 - توجيهي فلسطين</h1>
-        <figure class="momentum-scene" role="img" aria-label="رسم توضيحي للقوة المغناطيسية"></figure>
+        <figure class="momentum-scene" role="img" aria-label="رسم توضيحي للحث الكهرومغناطيسي"></figure>
+        <div class="induction-continuous-glow" aria-hidden="true"></div>
         <p class="hero-desc" id="heroDescriptionText">
           تدرّب على التدفق المغناطيسي وقوانين فارادي ولنـز، والحث الذاتي والمولد الكهربائي.
         </p>
