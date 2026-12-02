@@ -5008,7 +5008,7 @@ html[data-lesson][data-theme] body #examView .clear-part-answer-btn svg{width:16
 
     // Explicit, offline mathematical notation: nested fractions and precise factor cancellation.
     function renderWorkedMath(source) {
-      const str=String(source); let i=0;
+      const str=String(source).replace(/\b([PKpk])\((\d+(?:\.\d+)?)\)/g,(_,symbol,time)=>symbol+"\\sub{("+time+")}"); let i=0;
       function group(){
         if(str[i]!=="{") return "";
         i++; const html=sequence("}"); if(str[i]==="}")i++; return html;
