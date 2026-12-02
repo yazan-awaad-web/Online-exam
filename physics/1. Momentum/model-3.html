@@ -3368,6 +3368,28 @@ html[data-lesson][data-theme] #submitModal :is(#cancelSubmitBtn,#confirmSubmitBt
 @media(prefers-reduced-motion:reduce){html[data-lesson][data-theme] #submitModal #cancelSubmitBtn::before{animation:none!important;}}
 </style>
 <style id="allMcqPartsV1">#examView .essay-input-row{display:block!important}#examView .essay-input-row>.options-list{width:100%;min-width:0}#examView .essay-input-row>.unit-tag{display:none!important}#examView .part-option-card{width:100%;text-align:right}#examView .part-option-card .option-letter{flex-shrink:0}</style>
+<style id="clear-selected-choice-v1">
+/* Selection is neutral: correct/incorrect colors remain exclusive to the results view. */
+html[data-lesson][data-theme="dark"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong),
+html[data-lesson][data-theme="dark"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong):hover {
+ background:#165e90!important; color:#ffffff!important; border-color:#7ddfff!important;
+ box-shadow:inset -5px 0 0 #7ddfff,0 0 0 1px #7ddfff,0 0 15px rgba(56,189,248,.28)!important;
+}
+html[data-lesson][data-theme="dark"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong) .option-letter{
+ background:#b7ebff!important;color:#06304d!important;border-color:#ddf6ff!important;box-shadow:0 0 8px rgba(125,223,255,.36)!important;
+}
+html[data-lesson][data-theme="light"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong),
+html[data-lesson][data-theme="light"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong):hover{
+ background:#ccecff!important;color:#123653!important;border-color:#0075b5!important;
+ box-shadow:inset -5px 0 0 #0075b5,0 0 0 1px #0075b5,0 3px 10px rgba(0,117,181,.15)!important;
+}
+html[data-lesson][data-theme="light"] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong) .option-letter{
+ background:#075985!important;color:#fff!important;border-color:#075985!important;
+}
+html[data-lesson][data-theme] body #examView .option-card.selected:not(.correct):not(.incorrect):not(.wrong) :is(.option-content-col,.option-text,.numbered-option-row,.option-text bdi){
+ color:inherit!important;
+}
+</style>
 </head>
 <body>
   <div id="pageScroll" aria-label="محتوى الامتحان">
