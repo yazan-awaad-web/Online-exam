@@ -3467,10 +3467,7 @@ html[data-lesson][data-theme] body #examView .clear-part-answer-btn svg{width:16
             <input type="text" id="studentNameInput" class="form-control" placeholder="أدخل اسمك الكامل هنا..." />
           </div>
 
-<div class="form-group">
-            <label class="form-label" id="questionCountLabel">عدد الأسئلة</label>
-            <div id="questionCountSelect" class="form-control" aria-live="polite"></div>
-          </div>
+
 
           <div class="form-group">
             <label class="form-label" for="timerModeSelect">نظام الوقت</label>
@@ -4217,7 +4214,6 @@ html[data-lesson][data-theme] body #examView .clear-part-answer-btn svg{width:16
     }
 
     function updateQuestionCountDropdown() {
-      document.getElementById("questionCountSelect").textContent = `جميع الأسئلة (${QUESTIONS.length})`;
       document.getElementById("statMaxScoreVal").textContent = QUESTIONS.length ? getMaxScore() : 0;
     }
 
