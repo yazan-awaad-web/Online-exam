@@ -3398,10 +3398,9 @@ html[data-lesson][data-theme] body #examView .clear-part-answer-btn:disabled{opa
 html[data-lesson][data-theme] body #examView .clear-part-answer-btn svg{width:16px;height:16px;flex:none}
 </style>
 <style id="brightness-only-preview">
-/* Original design preserved: one adjustable brightness layer over the rendered page. */
-html[data-theme="dark"] { background:#070d1a; }
-html[data-theme="dark"] body { filter:brightness(.80); }
-html[data-theme="light"] body { filter:brightness(.93); }
+/* Dim the root rendering without introducing a new containing block for fixed controls. */
+html[data-theme="dark"] { filter:brightness(.80); }
+html[data-theme="light"] { filter:brightness(.93); }
 </style>
 </head>
 <body>
