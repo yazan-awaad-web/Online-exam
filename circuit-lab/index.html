@@ -130,7 +130,7 @@ for(const [id,y,label,face] of [
 ['ac24',205,'خرج 24 V AC','#633a2c'],['ac12',244,'خرج 12 V AC','#633a2c'],['ac0',282,'مرجع 0 V AC','#633a2c'],
 ['gen+',319.54,'خرج المولد 0–20 Vpp','#fff'],['gen20db',357,'خرج المولد −20 dB','#fff'],['l1',394,'L1 ثلاثي الطور','#633a2c'],['l2',433,'L2 ثلاثي الطور','#222'],['l3',471,'L3 ثلاثي الطور','#9aa3ab'],['gen-',510.93,'أرضي المولد GND','#1386dc'],['dcminus',548,'خرج −15 V DC','#222']])port(id,20+320*439/460,56+417*y/600,label,'device',face);
 // Scope banana socket centres measured on the original 1536 × 833 photograph.
-const scopeSocketCenters=[[[790,760],[886,762]],[[959,761],[1056,765]],[[1129,762],[1224,766]],[[1305,763],[1401,761]]];for(let i=0;i<4;i++){const [neg,pos]=scopeSocketCenters[i];port('ch'+(i+1)+'-',1100+neg[0]*478/1536,135+neg[1]*259/833,'CH'+(i+1)+' GND','device','#222');port('ch'+(i+1)+'+',1100+pos[0]*478/1536,135+pos[1]*259/833,'CH'+(i+1)+' Signal','device','#da2935')}
+const scopeSocketCenters=[[[790,761],[885,761]],[[957,762],[1053,763]],[[1122,764],[1222,768]],[[1308,762],[1400,769]]];for(let i=0;i<4;i++){const [neg,pos]=scopeSocketCenters[i];port('ch'+(i+1)+'-',1100+neg[0]*478/1536,135+neg[1]*259/833,'CH'+(i+1)+' GND','device','#222');port('ch'+(i+1)+'+',1100+pos[0]*478/1536,135+pos[1]*259/833,'CH'+(i+1)+' Signal','device','#da2935')}
 port('ext+',1100+1422*478/1536,135+642*259/833,'EXT TRIG — إشارة الزناد الخارجية','device','#777');
 const savedValues={R:470,C:1e-8,L:.033,POT:10000};
 const meterDefs={meter1:{x:10,y:580,w:340,h:175},meter2:{x:1090,y:490,w:498,h:255}};
