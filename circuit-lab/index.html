@@ -129,8 +129,9 @@ for(const [id,y,label,face] of [
 ['dc15',50,'خرج التغذية الثابتة 15/12 V DC','#da2935'],['dc5',90,'خرج 5 V DC','#da2935'],['dcvar',129,'خرج 0–30 V DC','#da2935'],
 ['ac24',205,'خرج 24 V AC','#633a2c'],['ac12',244,'خرج 12 V AC','#633a2c'],['ac0',282,'مرجع 0 V AC','#633a2c'],
 ['gen+',319.54,'خرج المولد 0–20 Vpp','#fff'],['gen20db',357,'خرج المولد −20 dB','#fff'],['l1',394,'L1 ثلاثي الطور','#633a2c'],['l2',433,'L2 ثلاثي الطور','#222'],['l3',471,'L3 ثلاثي الطور','#9aa3ab'],['gen-',510.93,'أرضي المولد GND','#1386dc'],['dcminus',548,'خرج −15 V DC','#222']])port(id,20+320*439/460,56+417*y/600,label,'device',face);
-for(let i=0;i<4;i++){let xblack=[790,951,1110,1272][i],xred=[887,1047,1207,1375][i];port('ch'+(i+1)+'-',1100+xblack*478/1536,135+765*259/833,'CH'+(i+1)+' GND','device','#222');port('ch'+(i+1)+'+',1100+xred*478/1536,135+765*259/833,'CH'+(i+1)+' Signal','device','#da2935')}
-port('ext+',1100+1420*478/1536,135+643*259/833,'EXT TRIG — إشارة الزناد الخارجية','device','#777');
+// Scope banana socket centres measured on the original 1536 × 833 photograph.
+const scopeSocketCenters=[[[790,760],[886,762]],[[959,761],[1056,765]],[[1129,762],[1224,766]],[[1305,763],[1401,761]]];for(let i=0;i<4;i++){const [neg,pos]=scopeSocketCenters[i];port('ch'+(i+1)+'-',1100+neg[0]*478/1536,135+neg[1]*259/833,'CH'+(i+1)+' GND','device','#222');port('ch'+(i+1)+'+',1100+pos[0]*478/1536,135+pos[1]*259/833,'CH'+(i+1)+' Signal','device','#da2935')}
+port('ext+',1100+1422*478/1536,135+642*259/833,'EXT TRIG — إشارة الزناد الخارجية','device','#777');
 const savedValues={R:470,C:1e-8,L:.033,POT:10000};
 const meterDefs={meter1:{x:10,y:580,w:340,h:175},meter2:{x:1090,y:490,w:498,h:255}};
 for(const [id,b] of Object.entries(meterDefs)){const k=b.w/440;for(const [p,x,y,c,label] of [['hi',352,61,'#a92f2f','SENSE HI'],['lo',352,97,'#232a2c','SENSE LO'],['input',391,61,'#b23b39','INPUT V Ω'],['com',391,97,'#232a2c','COM'],['a10',352,133,'#a92f2f','10A'],['a1',391,133,'#eee9dc','1A']])port(id+'_'+p,b.x+x*k,b.y+y*k,id+' '+label,'device',c)}
@@ -176,10 +177,10 @@ function validPair(pair,type,ignore=-1){if(!pair||!partPairs[type])return false;
  if(covered(a,ignore)||covered(b,ignore)||(w&&covered(w,ignore)))return false;
  const body=footprint({a,b,type});for(let i=0;i<edges.length;i++){if(i===ignore)continue;let e=edges[i];if(e.type==='bridge')continue;const f=footprint(e);if(body.includes(e.a)||body.includes(e.b)||body.includes(e.w)||body.some(id=>f.includes(id)))return false}return true}
 function drawPorts(){const base=$('basePorts'),root=$('ports');base.replaceChildren();root.replaceChildren();const hidden=new Set(edges.flatMap(footprint)),used=new Set(edges.filter(e=>e.type!=='wire').flatMap(e=>[e.a,e.b,e.w]).filter(Boolean));portMask=hidden;usedPortMask=used;
-for(const a of Object.values(P)){if(hidden.has(a.id))continue;const k=layout[a.device].s,small=a.kind==='small',rad=(small?3.8:a.kind==='device'?8:10.4)*k,es=edges.filter(e=>e.type==='wire'&&(e.a===a.id||e.b===a.id));
+for(const a of Object.values(P)){if(hidden.has(a.id))continue;const k=layout[a.device].s,small=a.kind==='small',rad=(small?3.8:a.kind==='device'?(a.device==='scope'?4.1:8):10.4)*k,es=edges.filter(e=>e.type==='wire'&&(e.a===a.id||e.b===a.id));
  if(a.kind!=='device'){el('circle',{cx:a.x,cy:a.y,r:rad,fill:'#22282b'},base);if(!small){el('circle',{cx:a.x,cy:a.y,r:rad*.78,fill:'#f7f6ef'},base);el('circle',{cx:a.x,cy:a.y,r:rad*.57,fill:'#181c1e'},base)}else el('circle',{cx:a.x,cy:a.y,r:rad*.75,fill:'#101617'},base)}
  const g=el('g',{class:'port','data-port':a.id,tabindex:0,role:'button','aria-label':a.label},root);el('title',{},g).textContent=a.label;
- if(a.kind==='device')el('circle',{cx:a.x,cy:a.y,r:rad,fill:'none',stroke:'#25a4eb','stroke-width':1.8},g);
+ if(a.kind==='device')el('circle',{cx:a.x,cy:a.y,r:rad,fill:'none',stroke:'#25a4eb','stroke-width':a.device==='scope'?.85:1.8,'pointer-events':'none'},g);
  for(const e of es){const plug=plugGeometry(e,a.id);drawBanana(g,plug,e.color,false)}
  if(es.length>1)txt(g,a.x+16*k,a.y-18*k,es.length,{'font-size':9*k,fill:'#174e92','font-weight':'bold','pointer-events':'none'});
  if(small&&used.has(a.id))el('circle',{cx:a.x,cy:a.y,r:3*k,fill:'#b7bec1',stroke:'#545a61','stroke-width':.7*k},g);
